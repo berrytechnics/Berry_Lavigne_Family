@@ -72,7 +72,7 @@ header input::placeholder{color:#a4a7b3}
 <section class="hero"><div class="wrap">
 <div><h1>Six generations of one family</h1>
 <p class="by">The ancestors of Indie and Ada, from the book by James Kyle Berry. Choose anyone on the wheel to see who they were and read their stories.</p>
-<div class="acts"><a class="btn fill" id="cont" href="#intro">Start reading</a><a class="btn" href="#chapters">See the chapters</a></div></div>
+<div class="acts"><a class="btn fill" id="cont" href="#intro">Start reading</a><a class="btn" href="#chapters">See the chapters</a></div><a id="today" href="#day" hidden></a></div>
 <svg id="fan" viewBox="0 0 1000 1000" role="group" aria-label="Fan chart of six generations of ancestors. Use the Find a person list to choose someone with the keyboard."></svg>
 <div><select id="who" aria-label="Find a person"><option value="">Find a person</option></select><div id="card" aria-live="polite"><p id="load">Opening the book…</p></div></div>
 </div></section>
@@ -93,8 +93,24 @@ header input::placeholder{color:#a4a7b3}
 .toc span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
 @media(max-width:760px){.toc{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#day .wrap{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:18px 56px;align-items:start}
+#day h2{margin:0}#dn{font:700 clamp(44px,4.4vw,58px)/1 "Libre Bodoni",serif;margin:14px 0 18px;text-wrap:balance}
+.dc{display:flex;flex-wrap:wrap;gap:8px}.dc button{min-width:44px;height:44px;border:1px solid var(--rule);background:none;border-radius:6px;font-weight:600;padding:0 14px}.dc button:hover{border-color:currentColor}
+.dp{display:grid;grid-template-columns:1fr 84px;gap:8px;margin-top:14px}.dp label{grid-column:1/-1;font-size:15px;color:var(--soft)}.dp select{height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:0 8px;font-size:16px;width:100%}
+#dl a{display:grid;grid-template-columns:84px minmax(0,1fr) 96px;gap:4px 20px;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none}
+#dl i{font:700 30px/1 "Libre Bodoni",serif;border-top:5px solid var(--c);padding-top:7px;height:max-content}#dl b{font:19px/1.45 "Source Serif 4",serif}#dl a:hover b{text-decoration:underline}
+#dl small{display:block;color:var(--soft);font-size:14px;margin-top:4px}#dl img{width:96px;height:76px;object-fit:cover;object-position:top;background:#fff;border:1px solid var(--rule)}#dl p{margin:0 0 14px;color:var(--soft)}
+#today{display:block;margin:-4px 0 22px;padding:11px 0 11px 14px;border-left:6px solid var(--c);text-decoration:none;font-size:15px;line-height:1.4}#today:hover span{text-decoration:underline}#today b{display:block;font-weight:600;color:#b9bcc8}
+.take{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:-6px 0 26px;font-size:15px;color:var(--soft)}.take .btn{color:var(--ink)}
+.side .pr{display:grid;gap:8px;margin:0 0 12px}.side .pr .btn{padding:8px 12px;border-color:var(--rule);justify-content:flex-start}
+@media(max-width:860px){#day .wrap{grid-template-columns:minmax(0,1fr)}#dl a{grid-template-columns:66px minmax(0,1fr)}#dl img{grid-column:2}}
+@media print{header,#home,#map,#time,#pics,#find,footer,.side,.next,dialog{display:none!important}:root{color-scheme:light!important}body{background:#fff}.cols{display:block;padding:0}.wrap{max-width:none;padding:0}.chead{background:none!important;border-top:9pt solid var(--acc);padding:12pt 0 14pt!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#text{max-width:none;font-size:11pt;padding:0}#text .hit{animation:none;background:none}#text h2,#text h3{break-after:avoid}#text figure{break-inside:avoid}#text figure img{max-height:6.4in}.scroll{overflow:visible}#text tr{break-inside:avoid}#text table{font-size:9pt}mark{background:none}@page{margin:.8in}}
+</style>
+<section class="band" id="day" style="padding-bottom:10px"><div class="wrap"><div><h2 id="dh">On this day</h2><div id="dn"></div><div class="dc"><button id="dprev" aria-label="Earlier day with a story">‹</button><button id="dnow">Today</button><button id="dnext" aria-label="Next day with a story">›</button></div>
+<div class="dp"><label for="dm">Or try a birthday</label><select id="dm" aria-label="Month"></select><select id="dd" aria-label="Day"></select></div></div><div id="dl" aria-live="polite"></div></div></section>
 <section class="band"><div class="wrap"><h2>Start with a story</h2><div class="strip" id="strip" tabindex="0" aria-label="Stories"></div><div class="sbtn"><button id="sp" aria-label="Previous stories">‹</button><button id="sn" aria-label="More stories">›</button></div></div></section>
-<section class="band" id="chapters" style="background:var(--tint)"><div class="wrap"><h2>The chapters</h2><div class="toc"><div id="t1"><h3>Kyle’s family</h3></div><div id="t2"><h3>Veronica’s family</h3></div></div></div></section>
+<section class="band" id="chapters" style="background:var(--tint)"><div class="wrap"><h2>The chapters</h2><div class="take"><a class="btn" href="The-Berry-and-Lavigne-Families.pdf" target="_blank" rel="noopener">Print or save the whole book</a><span>A PDF of 296 letter-size pages, about 20 MB. To print one chapter, open it and choose “Print this chapter.”</span></div><div class="toc"><div id="t1"><h3>Kyle’s family</h3></div><div id="t2"><h3>Veronica’s family</h3></div></div></div></section>
 </main>
 
 <main id="read" hidden>
@@ -128,7 +144,7 @@ th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1p
 @media(max-width:600px){#text thead{display:none}#text tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}#text td{display:flow-root;border:0;padding:3px 0 3px 7.5em}#text td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--soft)}#text td:empty{display:none}}
 </style>
 <div class="chead"><div class="wrap"><p id="cn"></p><h1 id="ct"></h1></div></div>
-<div class="wrap cols"><div class="side"><div class="size">Text size <button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Larger text">A+</button></div><details id="toc" open><summary>In this chapter</summary><div id="tl"></div></details></div>
+<div class="wrap cols"><div class="side"><div class="size">Text size <button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Larger text">A+</button></div><div class="pr"><button class="btn" id="prn">Print this chapter</button><a class="btn" href="The-Berry-and-Lavigne-Families.pdf" target="_blank" rel="noopener">Whole book as a PDF</a></div><details id="toc" open><summary>In this chapter</summary><div id="tl"></div></details></div>
 <div><article id="text"></article><div class="next" id="next"></div></div></div>
 </main>
 
@@ -255,15 +271,15 @@ const CH=[['intro','','Introduction','all','How the book works, and how far to t
 const C=Object.fromEntries(CH.map((c,i)=>[c[0],{k:c[0],n:c[1],t:c[2],l:c[3],d:c[4],p:c[5],i}]));
 const cv=l=>`var(--${l})`,ln=c=>C[c].l,cname=c=>(C[c].n?'Chapter '+C[c].n+', ':'')+C[c].t;
 const store={get(k){try{return JSON.parse(localStorage.getItem('bl.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('bl.'+k,JSON.stringify(v))}catch{}}};
-let B=[],BI={},PX=[],PI={},TL=[],PP=[],PD={},sel='k5',cur='',term='',hot={};
+let DY=[],B=[],BI={},PX=[],PI={},TL=[],PP=[],PD={},sel='k5',cur='',term='',hot={};
 const img=p=>`i/${p}.webp`;
 const strip=h=>{const d=new DOMParser().parseFromString(h,'text/html');return d.body.textContent};
 const norm=s=>Array.from(s).map(c=>({'’':"'",'‘':"'",'“':'"','”':'"'})[c]||c.normalize('NFD')[0]).join('').toLowerCase();
 
 async function load(){
-  const names=['people','timeline','pictures','blocks'];let got=0;const L=$('load');
+  const names=['people','timeline','pictures','days','blocks'];let got=0;const L=$('load');
   const parts=await Promise.all(names.map(async n=>{const r=await fetch(`data/${n}.json`);if(!r.ok)throw Error(n);const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;L.textContent=`Opening the book… ${Math.round(got/1024)} KB`}return JSON.parse(await new Blob(ch).text())}));
-  [PP,TL,PX,B]=parts;PP.forEach(p=>PD[p.id]=p);PX.forEach(p=>PI[p.id]=p);B.forEach((b,i)=>{BI[b.id]=i;b.x=b.t==='fig'?strip(b.h):strip(b.h.replace(/<\/(td|th|li|p|tr)>/g,' $&'))});
+  [PP,TL,PX,DY,B]=parts;PP.forEach(p=>PD[p.id]=p);PX.forEach(p=>PI[p.id]=p);B.forEach((b,i)=>{BI[b.id]=i;b.x=b.t==='fig'?strip(b.h):strip(b.h.replace(/<\/(td|th|li|p|tr)>/g,' $&'))});
 }
 
 /* people */
@@ -316,7 +332,7 @@ function route(){
   if(h==='timeline'){show('time');times();scrollTo(0,0);return}
   if(h==='pictures'){show('pics');gallery();scrollTo(0,0);return}
   if(h==='search'){show('find');results();scrollTo(0,0);return}
-  show('home');if(/^[kv]\d+$/.test(h)&&PD[h])sel=h;fan();card();h==='chapters'?$('chapters').scrollIntoView():scrollTo(0,0);
+  show('home');if(/^[kv]\d+$/.test(h)&&PD[h])sel=h;fan();card();if(m=h.match(/^day(?:-(\d\d)-?(\d\d))?$/)){if(m[1]&&+m[1]>0&&+m[1]<13&&+m[2]>0&&+m[2]<=DLEN[m[1]-1])daily(m[1]+m[2]);$('day').scrollIntoView();return}h==='chapters'?$('chapters').scrollIntoView():scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 
@@ -540,9 +556,24 @@ S.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;if(pt.size===1){ox+
 S.onpointerup=S.onpointercancel=e=>{pt.delete(e.pointerId);pt.size||S.classList.remove('g')};
 S.ondblclick=e=>{const r=S.getBoundingClientRect();z>fit*1.6?reset(1):zoom(2.6,e.clientX-r.left,e.clientY-r.top)};
 
+/* on this day */
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],DLEN=[31,29,31,30,31,30,31,31,30,31,30,31];
+const dkey=(m,d)=>String(m).padStart(2,'0')+String(d).padStart(2,'0'),dname=k=>+k.slice(2)+' '+MN[k.slice(0,2)-1],now=()=>{const t=new Date;return dkey(t.getMonth()+1,t.getDate())};let day='',DK=[];
+const near=(k,s)=>s>0?DK.find(x=>x>k)||DK[0]:[...DK].reverse().find(x=>x<k)||DK[DK.length-1];
+function drow(e){const n=new Date().getFullYear()-e.y,c=B[BI[e.b]].c;return `<a href="#${e.b}" style="--c:${cv(ln(c))}"><i>${e.y}</i><div><b>${esc(e.t)}</b><small>${n} years ago. ${esc(cname(c))}</small></div>${e.p?`<img src="${img(e.p)}" alt="" loading="lazy">`:''}</a>`}
+function daily(k){day=k;const L=DY.filter(e=>e.d===k),t=now();$('dn').textContent=dname(k);$('dnow').disabled=k===t;$('dnow').style.opacity=k===t?.45:1;
+  const nx=near(k,1);$('dl').innerHTML=L.length?L.map(drow).join(''):`<p>The book has nothing dated ${dname(k)}. The next day with a story is ${dname(nx)}:</p>`+DY.filter(e=>e.d===nx).map(drow).join('');
+  const m=+k.slice(0,2),d=+k.slice(2);$('dm').value=m;if($('dd').length!==DLEN[m-1])$('dd').innerHTML=Array.from({length:DLEN[m-1]},(_,i)=>`<option>${i+1}</option>`).join('');$('dd').value=d}
+function dayInit(){DK=[...new Set(DY.map(e=>e.d))].sort();$('dm').innerHTML=MN.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');const k=now();daily(k);
+  const L=DY.filter(e=>e.d===k),e=L.find(e=>!/ dies|death|killed/.test(e.t))||L[0],a=$('today');if(e){a.hidden=false;a.style.setProperty('--c',cv(ln(B[BI[e.b]].c)));a.innerHTML=`<b>On this day, ${dname(k)} ${e.y}</b><span>${esc(e.t)}</span>`}}
+$('dprev').onclick=()=>daily(near(day,-1));$('dnext').onclick=()=>daily(near(day,1));$('dnow').onclick=()=>daily(now());
+$('dm').onchange=$('dd').onchange=()=>{const m=+$('dm').value;daily(dkey(m,Math.min(+$('dd').value||1,DLEN[m-1])))};
+$('prn').onclick=async()=>{const b=$('prn'),I=[...$('text').querySelectorAll('img')];b.disabled=true;b.textContent='Loading pictures…';I.forEach(i=>i.loading='eager');await Promise.race([Promise.all(I.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,20000))]);b.disabled=false;b.textContent='Print this chapter';print()};
+
 /* home */
 const PICKS=[['ch3','Bobbie writes to Santa, 1939','A curly-headed doll, a bronze lamp, and a boy friend for the ring'],['ch1b','The 1937 dynamiting','Five sticks of dynamite wreck Herman’s Pig Stand'],['ch1d','The fight in the mill store, 1912','Knife against paperweight, over $1.50'],['ch8','The Pearl River school fire, 1965','Pershing Lavigne’s barking dogs and three figures in the dark'],['ch1b','The staff photograph, 1939','Hiram Berry, second from left'],['ch5','“Tom” Simmons and the city wagon, 1932–1934','A barn fire, then a wreck in the alley'],['ch3','Two sisters in the war plants, 1943','Joyce goes to Seattle and Jackie to Mobile'],['ch10','Herman’s death, 1901','Gilbert in life, Guggenheim in death']];
 function home(){
+  dayInit();
   $('strip').innerHTML=PICKS.map(([c,l,x])=>{const n=l.replace(/’/g,"'"),e=TL.find(e=>e.c===c&&e.t.replace(/[’]/g,"'")===n);return e&&e.p?`<a href="#${e.b}" style="--c:${cv(ln(c))}"><img src="${img(e.p)}" alt=""><b>${esc(e.t)}</b><span>${esc(x)}</span></a>`:''}).join('');
   CH.forEach(c=>{const b=B.filter(b=>b.c===c[0]),n=b.flatMap(b=>b.p||[]).length,w=b.reduce((a,b)=>a+b.x.split(' ').length,0);$('t'+c[5]).insertAdjacentHTML('beforeend',`<a href="#${c[0]}" style="--c:${cv(c[3])}"><i>${c[1]||'·'}</i><div><b>${esc(c[2])}</b><span>${esc(c[4])} ${Math.round(w/230)} min${n?`, ${n} picture${n>1?'s':''}`:''}</span></div></a>`)});
   $('who').insertAdjacentHTML('beforeend',[...PP].sort((a,b)=>short(a)[1].localeCompare(short(b)[1])||a.n.localeCompare(b.n)).map(p=>`<option value="${p.id}">${esc(short(p)[1]?short(p)[1]+', '+p.n.replace(/ Sr\.$/,'').replace(new RegExp(' '+short(p)[1]+'$'),''):p.n)} (${esc(yrs(p))})</option>`).join(''));
