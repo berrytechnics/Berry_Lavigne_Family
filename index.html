@@ -86,7 +86,12 @@ header input::placeholder{color:#a4a7b3}
 .strip b{display:block;font:700 20px/1.15 "Libre Bodoni",serif;margin:10px 0 4px}.strip span{color:var(--soft);font-size:15px}
 .sbtn{display:flex;gap:8px;margin-top:6px}.sbtn button{width:44px;height:44px;border:1px solid var(--rule);background:none;border-radius:6px;font-size:20px}
 .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 56px}
-#t0,#t3{grid-column:1/-1}#t0 a{border-bottom:1px solid var(--rule)}#t3{display:grid;grid-template-columns:subgrid}#t3 h3{grid-column:1/-1}.toc h3{font-size:24px;padding:8px 0 10px}
+#t0,#t3{grid-column:1/-1}#t0 a{border-bottom:1px solid var(--rule)}#t3{display:grid;grid-template-columns:subgrid}#t3 h3{grid-column:1/-1}.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 26px}
+.ways a{display:block;border-top:3px solid var(--rule);padding:13px 0 16px;text-decoration:none}
+.ways a:hover{border-top-color:currentColor}
+.ways b{display:block;font:700 19px/1.3 "Libre Bodoni",serif;margin-bottom:5px}
+.ways span{color:var(--soft);font-size:14.5px;line-height:1.45}
+.toc h3{font-size:24px;padding:8px 0 10px}
 .toc a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;padding:13px 0;border-top:1px solid var(--rule);text-decoration:none}
 .toc i{font:700 26px/1 "Libre Bodoni",serif;border-radius:4px;background:var(--c);color:#0b0c10;height:44px;display:grid;place-items:center}
 .toc b{font-size:17px;line-height:1.25}.toc a:hover b{text-decoration:underline}
@@ -105,12 +110,18 @@ header input::placeholder{color:#a4a7b3}
 .take{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:-6px 0 26px;font-size:15px;color:var(--soft)}.take .btn{color:var(--ink)}
 .side .pr{display:grid;gap:8px;margin:0 0 12px}.side .pr .btn{padding:8px 12px;border-color:var(--rule);justify-content:flex-start}
 @media(max-width:860px){#day .wrap{grid-template-columns:minmax(0,1fr)}#dl a{grid-template-columns:66px minmax(0,1fr)}#dl img{grid-column:2}}
-@media print{header,#home,#map,#whole,#time,#pics,#find,footer,.side,.next,dialog{display:none!important}:root{color-scheme:light!important}body{background:#fff}.cols{display:block;padding:0}.wrap{max-width:none;padding:0}.chead{background:none!important;border-top:9pt solid var(--acc);padding:12pt 0 14pt!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#text{max-width:none;font-size:11pt;padding:0}#text .hit{animation:none;background:none}#text h2,#text h3{break-after:avoid}#text figure{break-inside:avoid}#text figure img{max-height:6.4in}.scroll{overflow:visible}#text tr{break-inside:avoid}#text table{font-size:9pt}mark{background:none}@page{margin:.8in}}
+@media print{header,#home,#map,#whole,#kin,#numbers,#time,#pics,#find,footer,.side,.next,dialog{display:none!important}:root{color-scheme:light!important}body{background:#fff}.cols{display:block;padding:0}.wrap{max-width:none;padding:0}.chead{background:none!important;border-top:9pt solid var(--acc);padding:12pt 0 14pt!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#text{max-width:none;font-size:11pt;padding:0}#text .hit{animation:none;background:none}#text h2,#text h3{break-after:avoid}#text figure{break-inside:avoid}#text figure img{max-height:6.4in}.scroll{overflow:visible}#text tr{break-inside:avoid}#text table{font-size:9pt}mark{background:none}@page{margin:.8in}}
 </style>
 <section class="band" id="day" style="padding-bottom:10px"><div class="wrap"><div><h2 id="dh">On this day</h2><div id="dn"></div><div class="dc"><button id="dprev" aria-label="Earlier day with a story">‹</button><button id="dnow">Today</button><button id="dnext" aria-label="Next day with a story">›</button></div>
 <div class="dp"><label for="dm">Or try a birthday</label><select id="dm" aria-label="Month"></select><select id="dd" aria-label="Day"></select></div></div><div id="dl" aria-live="polite"></div></div></section>
 <section class="band"><div class="wrap"><h2>Start with a story</h2><div class="strip" id="strip" tabindex="0" aria-label="Stories"></div><div class="sbtn"><button id="sp" aria-label="Previous stories">‹</button><button id="sn" aria-label="More stories">›</button></div></div></section>
 <section class="band" id="chapters" style="background:var(--tint)"><div class="wrap"><h2>The chapters</h2><div class="take"><a class="btn" href="The-Berry-and-Lavigne-Families.pdf" target="_blank" rel="noopener">Print or save the whole book</a><span>A PDF of 297 letter-size pages, about 20 MB. To print one chapter, open it and choose “Print this chapter.”</span></div><div class="toc"><div id="t0"></div><div id="t1"><h3>Kyle’s family</h3></div><div id="t2"><h3>Veronica’s family</h3></div><div id="t3"><h3>Closing chapters</h3></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Other ways in</h2><div class="ways">
+<a href="#kin"><b>How are we related?</b><span>Pick any two of the 116,828 people in the tree and see every step between them.</span></a>
+<a href="#famous"><b>Famous kin</b><span>The best-known people the tree reaches, and how far to trust each line.</span></a>
+<a href="#numbers"><b>The family in numbers</b><span>What the book and the tree add up to, and every surname in it.</span></a>
+<a href="#chart"><b>A chart to print</b><span>Choose who sits in the middle and how far back, then print it.</span></a>
+</div></div></section>
 </main>
 
 <main id="read" hidden>
@@ -222,6 +233,147 @@ th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1p
 <div class="mz"><button id="wzi" aria-label="Zoom in">+</button><button id="wzo" aria-label="Zoom out">−</button><button id="wzf" aria-label="Show all open branches" title="Show all open branches"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
 <div class="wb"><button id="wmore">Open a generation</button><button id="whome">Start again</button></div></div></div>
 </div></main>
+
+<main id="kin" hidden>
+<style>
+#kin,#numbers,#chart{--acc:var(--berry)}
+#kin .wrap,#numbers .wrap,#chart .wrap{padding-bottom:72px}
+.ph{font:700 clamp(30px,3.4vw,44px)/1.1 "Libre Bodoni",serif;margin:26px 0 10px;text-wrap:balance}
+.psub{color:var(--soft);font-size:17px;line-height:1.5;max-width:64ch;margin:0 0 26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;max-width:920px;align-items:start}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.pick{border:1px solid var(--rule);border-radius:8px;padding:13px 14px 14px}
+.pick>label{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.pick input{width:100%;height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:inherit;padding:0 10px;font:inherit;font-size:16px}
+.pick .who{font:700 21px/1.25 "Libre Bodoni",serif;margin:12px 0 2px}
+.pick .yr{color:var(--soft);font-size:15px}
+.sug{margin:8px 0 0;padding:0;list-style:none;max-height:232px;overflow:auto}
+.sug button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);background:none;color:inherit;padding:8px 4px;font:inherit;font-size:15px;cursor:pointer}
+.sug button:hover,.sug button:focus{background:color-mix(in oklab,var(--rule) 55%,transparent)}
+.sug small{color:var(--soft)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick button{border:1px solid var(--rule);background:none;color:inherit;border-radius:20px;min-height:36px;padding:5px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.quick button:hover{border-color:currentColor}
+#kres{max-width:940px;margin-top:30px}
+.verdict{font:600 clamp(19px,2.2vw,26px)/1.45 "Source Serif 4",serif;border-left:6px solid var(--acc);padding:2px 0 2px 16px;margin:0 0 6px;text-wrap:pretty}
+.vnote{color:var(--soft);font-size:16px;margin:0 0 22px;padding-left:22px}
+.chains{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+@media(max-width:720px){.chains{grid-template-columns:minmax(0,1fr)}}
+.chains h3{font:700 15px/1.3 "Libre Franklin",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.chain{list-style:none;margin:0;padding:0}
+.chain li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:4px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.35}
+.chain li:first-child{border-top:0}
+.chain i{font-style:normal;color:var(--soft);font-size:13px;padding-top:3px}
+.chain small{display:block;color:var(--soft);font-size:13.5px}
+.chain a{text-decoration:none;font-weight:600}.chain a:hover{text-decoration:underline}
+.warnx{border:1px solid var(--rule);border-left:4px solid #c8873a;border-radius:6px;padding:10px 13px;margin:14px 0;font-size:15px;line-height:1.45}
+.warnx a{font-weight:600}
+.fam{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 26px}
+.fam li{border-top:1px solid var(--rule);padding:11px 0}
+.fam b{font:700 17px/1.3 "Libre Bodoni",serif;display:block}
+.fam em{font-style:normal;color:var(--soft);font-size:14px}
+.fam p{margin:3px 0 6px;font-size:14.5px;line-height:1.45;color:var(--soft)}
+.fam button{border:0;background:none;color:inherit;padding:0;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
+.hr2{border:0;border-top:1px solid var(--rule);margin:40px 0 0}
+</style>
+<div class="wrap">
+<h1 class="ph">How are we related?</h1>
+<p class="psub">Choose any two of the 116,828 people in the tree and this works out how they are related, and shows every step between them. It starts with Indie and Ada.</p>
+<div class="two">
+  <div class="pick" id="pk0"><label for="kq0">First person</label><input id="kq0" type="search" placeholder="Search by name" autocomplete="off" spellcheck="false"><div class="who" id="kn0">Indie and Ada</div><div class="yr" id="ky0">born 2019 and 2022</div><ul class="sug" id="ks0"></ul><div class="quick" id="kb0"></div></div>
+  <div class="pick" id="pk1"><label for="kq1">Second person</label><input id="kq1" type="search" placeholder="Search by name" autocomplete="off" spellcheck="false"><div class="who" id="kn1">Nobody chosen yet</div><div class="yr" id="ky1">Type a name, or pick one below</div><ul class="sug" id="ks1"></ul><div class="quick" id="kb1"></div></div>
+</div>
+<div id="kres"></div>
+<hr class="hr2">
+<h2 class="ph" id="famous" style="font-size:clamp(25px,2.8vw,34px)">Famous kin</h2>
+<p class="psub">The best-known people the tree reaches. Choosing one puts it in the box above, with the whole line of descent. How far to trust each is in the chapter it comes from.</p>
+<ul class="fam" id="kfam"></ul>
+</div>
+</main>
+
+<main id="numbers" hidden>
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2px 24px;max-width:1000px;margin-bottom:38px}
+.nums div{border-top:3px solid var(--acc);padding:12px 0 16px}
+.nums b{display:block;font:700 clamp(26px,3vw,38px)/1 "Libre Bodoni",serif;font-variant-numeric:lining-nums tabular-nums}
+.nums span{display:block;color:var(--soft);font-size:14.5px;line-height:1.35;margin-top:6px}
+.nsec{max-width:860px;margin:0 0 42px}
+.nsec h2{font:700 clamp(21px,2.3vw,27px)/1.25 "Libre Bodoni",serif;margin:0 0 6px}
+.nsec p{color:var(--soft);font-size:15.5px;line-height:1.5;margin:0 0 16px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14.5px}
+.bar i{font-style:normal;color:var(--soft)}
+.bar u{display:block;height:19px;background:var(--acc);border-radius:2px;text-decoration:none;min-width:2px}
+.bar b{font-variant-numeric:lining-nums tabular-nums;font-weight:600}
+.lives{list-style:none;padding:0;margin:0}
+.lives li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:8px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.lives i{font:700 22px/1 "Libre Bodoni",serif;font-style:normal}
+.lives small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+#nsq{width:100%;max-width:420px;height:46px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:inherit;padding:0 12px;font:inherit;font-size:16px;margin-bottom:14px}
+.slab{font-weight:700;font-size:14px;margin:4px 0 8px;color:var(--soft)}
+.surs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.surs button{border:1px solid var(--rule);background:none;color:inherit;border-radius:20px;min-height:36px;padding:5px 13px;font:inherit;font-size:14px;cursor:pointer}
+.surs button:hover{border-color:currentColor}
+.surs button span{color:var(--soft);font-size:13px;margin-left:5px}
+#nsl{list-style:none;padding:0;margin:0;columns:2;column-gap:30px}
+@media(max-width:700px){#nsl{columns:1}}
+#nsl li{break-inside:avoid;padding:5px 0;border-top:1px solid var(--rule);font-size:15px}
+#nsl a{text-decoration:none;font-weight:600}#nsl a:hover{text-decoration:underline}
+#nsl small{color:var(--soft)}
+</style>
+<div class="wrap">
+<h1 class="ph">The family in numbers</h1>
+<p class="psub">What the book and the tree add up to. The counts come from the same files the rest of this site is built from.</p>
+<div class="nums" id="nnum"></div>
+<div class="nsec"><h2>How much of each generation we know</h2><p id="ngp"></p><div class="bars" id="ngen"></div></div>
+<div class="nsec"><h2>How far back the records go</h2><p>Every person in the tree, grouped the way the book groups them.</p><div class="bars" id="nera"></div></div>
+<div class="nsec"><h2>The longest lives</h2><p>Among the people the book follows closely.</p><ul class="lives" id="nlife"></ul></div>
+<div class="nsec" style="max-width:1000px"><h2>Every surname in the tree</h2><p>The families the tree carries, biggest first. Choose one, or search for your own.</p>
+<input id="nsq" type="search" placeholder="Search a surname" autocomplete="off" spellcheck="false">
+<p class="slab">The names the book follows</p><div class="surs" id="nsf"></div>
+<p class="slab">Biggest in the tree, which this far back means the medieval families the lines run into</p><div class="surs" id="nst"></div>
+<div id="nsh"></div><ul id="nsl"></ul></div>
+</div>
+</main>
+
+<main id="chart" hidden>
+<style>
+#chart .opts{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-end;margin-bottom:8px}
+#chart .opts label{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+#chart select{height:46px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:inherit;padding:0 10px;font:inherit;font-size:16px;max-width:min(94vw,440px)}
+#chart .opts .btn{border-color:var(--rule)}
+#cwrap{margin:22px 0 0;background:#fff;color:#0b0c10;border:1px solid var(--rule);border-radius:8px;padding:10px}
+#ctitle{margin:4px 0 0;text-align:center;font:700 19px/1.3 "Libre Bodoni",serif;color:#0b0c10}
+#ctitle small{display:block;font:400 13px/1.4 "Libre Franklin",sans-serif;color:#5a5d68;margin-top:3px}
+#cfan{display:block;width:100%;height:auto;max-height:min(86vh,940px);margin:0 auto}
+#cfan text{font-family:"Libre Franklin",sans-serif;fill:#0b0c10}
+#cfan .t{font:700 15px/1 "Libre Bodoni",serif}
+#cfan path{stroke:#fff;stroke-width:1.2}
+#cnote{color:var(--soft);font-size:14.5px;margin:12px 0 0;max-width:70ch}
+@media print{
+  header,footer,nav,#chart .noprint{display:none!important}
+  #cwrap{border:0;padding:0;margin:0}
+  #chart .wrap{max-width:none;padding:0}
+  #cwrap{text-align:center}
+  #ctitle{margin-bottom:2px}
+  #cfan{height:7.2in;width:auto;max-width:100%;max-height:none;margin:0 auto}
+  @page{size:landscape;margin:.35in}
+}
+</style>
+<div class="wrap">
+<div class="noprint">
+<h1 class="ph">A chart to print</h1>
+<p class="psub">Choose who sits in the middle and how far back to go, then print it or save it as a PDF. Landscape paper suits it best.</p>
+<div class="opts">
+  <div><label for="cctr">In the middle</label><select id="cctr"></select></div>
+  <div><label for="cgen">Generations</label><select id="cgen"><option value="3">3 — great-grandparents</option><option value="4" selected>4 — 2nd great</option><option value="5">5 — 3rd great</option><option value="6">6 — 4th great</option><option value="7">7 — 5th great</option></select></div>
+  <button class="btn" id="cprint">Print this chart</button>
+</div>
+</div>
+<div id="cwrap"><p id="ctitle"></p><svg id="cfan" viewBox="0 0 1000 1000" role="img" aria-label="Fan chart of ancestors"></svg></div>
+<p id="cnote" class="noprint"></p>
+</div>
+</main>
 
 <main id="time" hidden>
 <style>
@@ -339,22 +491,26 @@ function card(all){const p=PD[sel],n=num(sel),s=side(sel),c=$('card');if(!p)retu
   c.innerHTML=`<div class="top">${p.f?`<img src="${img(p.f)}" alt="">`:''}<div><h2>${esc(p.n)}</h2><p class="yr">${esc(yrs(p))}</p><p class="rel">${esc(rel(sel))}${p.q?`<br>This link is ${esc(p.q)}, not proven.`:''}</p></div></div>
   <div class="kin">${k.filter(x=>x[0]).map(([q,r])=>`<button data-id="${q.id}"><small>${r}</small>${esc(q.n)}</button>`).join('')}</div>
   ${st.length?`<ul class="st">${show.map(x=>`<li><a href="#${x[0]}">${esc(x[1].replace(/:$/,''))}</a></li>`).join('')}</ul>`:'<p class="rel">The book has no separate story about this person.</p>'}
-  ${st.length>show.length?`<button class="more" id="mo">Show all ${st.length} stories</button><br>`:''}<a class="more" href="#whole-${p.id}">Open the tree from here</a><br>${NOMAP.has(p.id)?'':`<a class="more" href="#map-${p.id}">See where ${esc(short(p)[0])} lived on the map</a><br>`}<button class="more" id="me">Find every mention in the book</button>`;
+  ${st.length>show.length?`<button class="more" id="mo">Show all ${st.length} stories</button><br>`:''}<a class="more" href="#whole-${p.id}">Open the tree from here</a><br><a class="more" href="#kin-${p.id}">How are we related?</a><br>${NOMAP.has(p.id)?'':`<a class="more" href="#map-${p.id}">See where ${esc(short(p)[0])} lived on the map</a><br>`}<button class="more" id="me">Find every mention in the book</button>`;
   $('mo')&&($('mo').onclick=()=>card(1));$('me').onclick=()=>{const w=short(p);search(p.id==='k1'?'Kyle':(w[1]?w[0]+' '+w[1]:w[0]),1)};$('who').value=sel}
 function pick(id,push){if(!PD[id])return;sel=id;store.set('who',id);fan();card();if(push)history.replaceState(null,'','#'+id)}
 
 /* views */
-const V={home:$('home'),read:$('read'),map:$('map'),whole:$('whole'),time:$('time'),pics:$('pics'),find:$('find')};
+const V={home:$('home'),read:$('read'),map:$('map'),whole:$('whole'),kin:$('kin'),numbers:$('numbers'),chart:$('chart'),time:$('time'),pics:$('pics'),find:$('find')};
 function show(v){for(const k in V)V[k].hidden=k!==v;const h={home:'#tree',map:'#map',whole:'#whole',time:'#timeline',pics:'#pictures',read:'#chapters'}[v];document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h));if(v!=='whole')T.on=0;if(v!=='map'&&M.on){M.on=0;mstop()}if(v!=='read'){$('bar').style.width=0;document.title='The Berry and Lavigne Families'}}
 function route(){
   const h=location.hash.slice(1);let m;
   if(m=h.match(/^(intro|ch\d+[a-d]?)(?:-\d+)?$/)){const c=C[m[1]]?m[1]:m[1]==='ch1'?'ch1a':'';if(c){chapter(c,BI[h]!=null?h:'');return}}
+  if(m=h.match(/^kin(?:-([kv]\d+|[A-Z0-9]{4}-[A-Z0-9]{3}))?$/)){kinView(m[1]);return}
+  if(h==='famous'){kinView(null,1);return}
+  if(h==='numbers'){numbersView();return}
+  if(h==='chart'){chartView();return}
   if(m=h.match(/^whole(?:-([kv]\d+|[A-Z0-9]{4}-[A-Z0-9]{3}))?$/)){wholeView(m[1]);return}
   if(m=h.match(/^map(?:-([kv]\d+))?$/)){mapView(m[1]);return}
   if(h==='timeline'){show('time');times();scrollTo(0,0);return}
   if(h==='pictures'){show('pics');gallery();scrollTo(0,0);return}
   if(h==='search'){show('find');results();scrollTo(0,0);return}
-  show('home');if(/^[kv]\d+$/.test(h)&&PD[h])sel=h;fan();card();if(m=h.match(/^day(?:-(\d\d)-?(\d\d))?$/)){if(m[1]&&+m[1]>0&&+m[1]<13&&+m[2]>0&&+m[2]<=DLEN[m[1]-1])daily(m[1]+m[2]);$('day').scrollIntoView();return}h==='chapters'?$('chapters').scrollIntoView():scrollTo(0,0);
+  show('home');contBtn();if(/^[kv]\d+$/.test(h)&&PD[h])sel=h;fan();card();if(m=h.match(/^day(?:-(\d\d)-?(\d\d))?$/)){if(m[1]&&+m[1]>0&&+m[1]<13&&+m[2]>0&&+m[2]<=DLEN[m[1]-1])daily(m[1]+m[2]);$('day').scrollIntoView();return}h==='chapters'?$('chapters').scrollIntoView():scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 
@@ -647,6 +803,199 @@ let wdeb;$('wq').oninput=e=>{clearTimeout(wdeb);const t=e.target.value;wdeb=setT
   $('winfo').style.setProperty('--pc',M.col.all);$('winfo').innerHTML=L.length?`<p style="margin:0">${L.length>=4000?'More than 4,000':L.length.toLocaleString()} ${L.length===1?'match':'matches'}${L.length>40?', nearest first':''}.</p><ul class="lst" style="margin-top:10px">${L.slice(0,40).map(i=>`<li><button class="one" data-i="${i}"><span>${esc(T.n[i])}</span><small>${esc(tyrs(i))}, ${esc(ord(Math.max(1,T.g[i]))+' generation back')}</small></button></li>`).join('')}</ul>`:'<p style="margin:0">No one by that name. Try a shorter word or another spelling.</p>'},180)};
 new ResizeObserver(()=>{if(T.on&&T.root){const w=T.W;tsize();if(!w)tfit(1,.5)}}).observe($('wstage'));
 
+/* more: how are we related, the family in numbers, a chart to print */
+const MO={am:new Map()};let KIN=[-1,null],mbusy=0;
+const pName=i=>i<0?'Indie and Ada':T.n[i];
+const pYrs=i=>i<0?'the sisters this book is for':tyrs(i);
+const pPar=i=>i<0?[0,1]:(T.k[i]||[]);
+const pFem=i=>i>=0&&T.s[i]==='1';
+const pId=i=>i<0?'':T.ids.slice(i*8,i*8+8).trim();
+async function moreLoad(){
+  if(!MO.stats){const r=await fetch('data/more.json');if(!r.ok)throw Error('more');Object.assign(MO,await r.json())}
+  await(tload??=treeLoad());
+  if(!MO.id){MO.id=Object.create(null);for(let i=0;i<T.n.length;i++){const s=T.ids.slice(i*8,i*8+8).trim();if(s&&MO.id[s]===undefined)MO.id[s]=i}}
+}
+function amap(i){let m=MO.am.get(i);if(m)return m;
+  m=new Map([[i,[0,-9]]]);const q=[i];
+  for(let h=0;h<q.length;h++){const v=q[h],d=m.get(v)[0]+1;for(const x of pPar(v))if(!m.has(x)){m.set(x,[d,v]);q.push(x)}}
+  if(MO.am.size>6)MO.am.clear();MO.am.set(i,m);return m}
+function chainTo(m,c){const r=[];let v=c;for(let s=0;s<400;s++){r.push(v);const p=m.get(v)[1];if(p===-9)break;v=p}return r.reverse()}
+function relate(a,b){
+  if(a===b)return{same:1};
+  const A=amap(a),B=amap(b);
+  if(B.has(a))return{up:1,d:B.get(a)[0]};
+  if(A.has(b))return{down:1,d:A.get(b)[0]};
+  let best=null;
+  for(const[k,v]of A){const w=B.get(k);if(w){const s=v[0]+w[0];if(!best||s<best.s||(s===best.s&&Math.max(v[0],w[0])<Math.max(best.ga,best.gb)))best={c:k,ga:v[0],gb:w[0],s}}}
+  return best?{cous:1,...best}:{none:1}}
+const removed=r=>r===1?'once removed':r===2?'twice removed':r===3?'three times removed':r+' times removed';
+const auntly=(g,f)=>g===1?(f?'sister':'brother'):g===2?(f?'aunt':'uncle'):(g===3?'great-':ord(g-2)+' great-')+'grand'+(f?'aunt':'uncle');
+function qnote(i){const q=T.q[i];return q?{t:q[0],b:q[1],n:pName(i)}:null}
+function kinChain(m,c,who){
+  const L=chainTo(m,c),out=[],bad=[];
+  L.forEach((i,n)=>{const q=qnote(i);if(q&&n)bad.push(q);
+    out.push(`<li><i>${n?n:'·'}</i><div>${i<0?'<b>Indie and Ada</b>':`<a href="#whole-${esc(pId(i))||''}">${esc(pName(i))}</a>`}<small>${i<0?'the sisters this book is for':esc(tyrs(i))}${q?' · the book doubts this link':''}</small></div></li>`)});
+  return{html:`<div><h3>${esc(who)}</h3><ol class="chain">${out.join('')}</ol></div>`,bad}}
+function kinDraw(){
+  const[a,b]=KIN,R=$('kres');
+  if(b===null||a===null){R.innerHTML='';return}
+  const r=relate(a,b);let v='',note='',ch='',bad=[];
+  const A=amap(a),B=amap(b);
+  if(r.same)v=`That is the same person twice.`;
+  else if(r.up){const c=kinChain(B,a,`From ${pName(b)} up to ${pName(a)}`);ch=c.html;bad=c.bad;
+    v=`${esc(pName(a))} is ${esc(pName(b))}’s ${grel(r.d,pFem(a))}.`}
+  else if(r.down){const c=kinChain(A,b,`From ${pName(a)} up to ${pName(b)}`);ch=c.html;bad=c.bad;
+    v=`${esc(pName(b))} is ${esc(pName(a))}’s ${grel(r.d,pFem(b))}.`}
+  else if(r.cous){
+    const lo=Math.min(r.ga,r.gb),hi=Math.max(r.ga,r.gb),rm=hi-lo;
+    if(lo===1){const near=r.ga===1?a:b,far=r.ga===1?b:a,g=r.ga===1?r.gb:r.ga;
+      v=`${esc(pName(near))} is ${esc(pName(far))}’s ${auntly(g,pFem(near))}.`}
+    else v=`${esc(pName(a))} and ${esc(pName(b))} are ${ord(lo-1)} cousins${rm?', '+removed(rm):''}.`;
+    note=`Their nearest shared ancestor in the tree is ${esc(pName(r.c))}, ${esc(tyrs(r.c))}.`;
+    const c1=kinChain(A,r.c,`From ${pName(a)}`),c2=kinChain(B,r.c,`From ${pName(b)}`);
+    ch=c1.html+c2.html;bad=c1.bad.concat(c2.bad)}
+  else{v=`No shared ancestor turns up in this tree.`;note=`Both are ancestors of Indie and Ada, so the girls descend from each of them, but no line in the tree joins the two before that.`}
+  const seen=new Set,bl=bad.filter(q=>!seen.has(q.b)&&seen.add(q.b));
+  R.innerHTML=`<p class="verdict">${v}</p>${note?`<p class="vnote">${note}</p>`:''}
+    ${bl.length?`<div class="warnx"><b>The book doubts ${bl.length===1?'one link':bl.length+' links'} on the way.</b><br>${bl.map(q=>`At ${esc(q.n)}: ${esc(q.t)} <a href="#${q.b}">Read why</a>`).join('<br>')}</div>`:''}
+    <div class="chains">${ch}</div>`}
+function kinSet(s,i){KIN[s]=i;$('kn'+s).textContent=pName(i);$('ky'+s).textContent=i<0?'the sisters this book is for':tyrs(i);$('ks'+s).innerHTML='';$('kq'+s).value='';kinDraw()}
+function msearch(q){const w=words(q);if(!w.length||w.join('').length<2)return[];
+  const L=[];for(let i=0;i<T.nx.length&&L.length<900;i++){const x=T.nx[i]+' '+(T.b[i]??'');if(w.every(s=>x.includes(s)))L.push(i)}
+  L.sort((x,y)=>(T.g[x]||250)-(T.g[y]||250));return L.slice(0,14)}
+function kinWire(s){
+  let d;$('kq'+s).oninput=e=>{clearTimeout(d);const t=e.target.value;d=setTimeout(()=>{
+    const L=msearch(t);$('ks'+s).innerHTML=L.map(i=>`<li><button data-i="${i}">${esc(pName(i))} <small>${esc(tyrs(i))}</small></button></li>`).join('')||(t.trim().length>1?'<li><button disabled>Nobody of that name</button></li>':'')},180)};
+  $('ks'+s).onclick=e=>{const b=e.target.closest('button[data-i]');if(b)kinSet(s,+b.dataset.i)};
+  $('kb'+s).onclick=e=>{const b=e.target.closest('button[data-i]');if(b)kinSet(s,+b.dataset.i)}}
+async function kinView(id,toFam){
+  show('kin');scrollTo(0,0);
+  if(!MO.wired){$('kres').innerHTML='<p class="psub">Opening the tree…</p>';
+    try{await moreLoad()}catch(e){$('kres').innerHTML='<p class="psub">The tree didn’t load. Please refresh the page.</p>';return}
+    MO.wired=1;kinWire(0);kinWire(1);
+    const qk=[['*',-1,'Indie and Ada'],['k1',T.wi.k1,'Kyle'],['v1',T.wi.v1,'Veronica'],['k5',T.wi.k5,'Bobbie Lee Shaw'],['v9',T.wi.v9,'Hilda Willie']];
+    for(const s of[0,1])$('kb'+s).innerHTML=qk.filter(x=>x[1]!=null||x[0]==='*').map(x=>`<button data-i="${x[0]==='*'?-1:x[1]}">${esc(x[2])}</button>`).join('');
+    $('kfam').innerHTML=MO.famous.map(([fid,lab,blurb])=>{const i=MO.id[fid];if(i===undefined)return'';
+      return `<li><b>${esc(lab)}</b><em>${esc(tyrs(i))} · Indie and Ada’s ${esc(grel(T.g[i]||1,pFem(i)))}</em><p>${esc(blurb)}</p><button data-i="${i}">Show the line</button></li>`}).join('');
+    $('kfam').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){kinSet(1,+b.dataset.i);scrollTo({top:0,behavior:'smooth'})}};
+    kinSet(0,-1)}
+  if(id){const i=/^[kv]\d+$/.test(id)?T.wi[id]:MO.id[id];if(i!==undefined)kinSet(1,i)}
+  if(toFam)setTimeout(()=>$('famous').scrollIntoView(),60)}
+/* the family in numbers */
+const PART=new Set(['de','van','der','von','la','le','du','des','di','da','dit','of','the','mac','mc']);
+const BADS=/^(of |the |ap |ferch|verch|knight|king|queen|sir|lord|lady|earl|baron|count|prince|princess|duke|duchess|emperor|empress|unknown|wife|dau|son|miss|mrs|mr)\b/i;
+const tidy=s=>/^[A-ZÀ-Þ'\- ]+$/.test(s)&&s.length>3?s.replace(/[A-ZÀ-Þ]+/g,x=>x[0]+x.slice(1).toLowerCase()):s;
+function surname(n){
+  if(/ ap | ferch | verch /i.test(n))return'';
+  const s=n.replace(/"[^"]*"/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(w=>w&&!/^(sr|jr|i{1,3}|iv|vi{0,3}|ix|x)\.?$/i.test(w));
+  if(s.length<2)return'';
+  let r=s[s.length-1];
+  if(s.length>2&&PART.has(s[s.length-2].toLowerCase()))r=s[s.length-2]+' '+r;
+  return /^[A-Za-zÀ-ÿ'’\- ]{2,}$/.test(r)&&!BADS.test(r)?r:''}
+function surBuild(){
+  if(MO.sur)return MO.sur;
+  const m=new Map();
+  for(let i=0;i<T.n.length;i++){const s=surname(T.n[i]);if(!s)continue;const k=s.toLowerCase();let v=m.get(k);if(!v)m.set(k,v=[tidy(s),[]]);v[1].push(i)}
+  MO.sur=m;MO.surTop=[...m.values()].sort((a,b)=>b[1].length-a[1].length).slice(0,22);
+  const seen=new Set,fam=[];
+  for(const p of PP){const s=short(p)[1];if(!s)continue;const k=s.toLowerCase();if(seen.has(k)||!m.has(k))continue;seen.add(k);fam.push(m.get(k))}
+  MO.surFam=fam.sort((a,b)=>b[1].length-a[1].length);return m}
+function surShow(key){
+  const v=MO.sur.get(key);if(!v){$('nsh').innerHTML='';$('nsl').innerHTML='';return}
+  const L=[...v[1]].sort((a,b)=>(T.g[a]||250)-(T.g[b]||250)).slice(0,250);
+  $('nsh').innerHTML=`<p style="font-size:16px;margin:0 0 10px"><b>${esc(v[0])}</b> — ${v[1].length.toLocaleString()} ${v[1].length===1?'person':'people'} in the tree${v[1].length>250?', the 250 nearest shown':''}.</p>`;
+  $('nsl').innerHTML=L.map(i=>{const f=pId(i);return `<li>${f?`<a href="#whole-${esc(f)}">${esc(T.n[i])}</a>`:esc(T.n[i])} <small>${esc(tyrs(i))}</small></li>`}).join('')}
+function barRow(lab,val,pct,txt){return `<div class="bar"><i>${esc(lab)}</i><u style="width:${Math.max(.6,pct)}%"></u><b>${esc(txt)}</b></div>`}
+async function numbersView(){
+  show('numbers');scrollTo(0,0);
+  if(MO.nset)return;
+  $('nnum').innerHTML='<div><b>…</b><span>Opening the tree</span></div>';
+  try{await moreLoad()}catch(e){$('nnum').innerHTML='<div><b>—</b><span>The tree didn’t load. Please refresh.</span></div>';return}
+  MO.nset=1;const s=MO.stats,f=n=>n.toLocaleString();
+  $('nnum').innerHTML=[[f(s.people),'ancestors in the tree'],[s.gens,'generations at the deepest'],[f(s.shared),'ancestors Kyle and Veronica share'],
+    [f(s.wheel),'people the book follows closely'],[s.chapters,'chapters'],[f(s.words),'words, about '+Math.floor(s.mins/60)+' hours '+s.mins%60+' minutes of reading'],
+    [s.pics,'photographs, records and clippings'],[s.stories,'dated stories on the timeline'],[s.days,'days of the year with something in them'],
+    [s.crossings,'crossings of the Atlantic'],[s.places,'places on the map'],[s.pages,'pages in the printable book']]
+    .map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join('');
+  const G=s.gens2;
+  $('ngp').textContent='Everyone has twice as many ancestors in each generation back. The bars show how many of them the tree actually names. It keeps up for six generations, then falls away.';
+  $('ngen').innerHTML=G.map(([n,k,t])=>barRow(n===1?'Parents':n===2?'Grandparents':ord(n-2)+' great-gr.',k,k/t*100,`${f(k)} of ${f(t)}`)).join('');
+  const E=s.era,et=E[0]+E[1]+E[2]+E[3];
+  $('nera').innerHTML=[['Born 1600 on',E[0],'records usually survive'],['About 800 to 1600',E[1],'mostly copied pedigrees'],['Before about 800',E[2],'tradition and legend'],['No date at all',E[3],'']]
+    .map(([l,v])=>barRow(l,v,v/et*100,f(v))).join('');
+  $('nlife').innerHTML=s.old.map(([a,n,b,d])=>`<li><i>${a}</i><div>${esc(n)}<small>${esc(b)}–${esc(d)}</small></div></li>`).join('');
+  setTimeout(()=>{surBuild();
+    const chips=v=>v.map(x=>`<button data-k="${esc(x[0].toLowerCase())}">${esc(x[0])}<span>${x[1].length.toLocaleString()}</span></button>`).join('');
+    $('nst').innerHTML=chips(MO.surTop);$('nsf').innerHTML=chips(MO.surFam);
+    const pickSur=e=>{const b=e.target.closest('button[data-k]');if(b)surShow(b.dataset.k)};
+    $('nst').onclick=pickSur;$('nsf').onclick=pickSur;
+    let d;$('nsq').oninput=e=>{clearTimeout(d);const t=e.target.value.trim().toLowerCase();d=setTimeout(()=>{
+      if(t.length<2){$('nsh').innerHTML='';$('nsl').innerHTML='';return}
+      if(MO.sur.has(t))return surShow(t);
+      const hits=[...MO.sur.values()].filter(v=>v[0].toLowerCase().startsWith(t)).sort((a,b)=>b[1].length-a[1].length).slice(0,24);
+      $('nsh').innerHTML=hits.length?'<p style="font-size:16px;margin:0 0 10px">Did you mean:</p>':'<p style="font-size:16px;margin:0 0 10px">No surname like that in the tree.</p>';
+      $('nsl').innerHTML=hits.map(v=>`<li><a href="#" data-k="${esc(v[0].toLowerCase())}">${esc(v[0])}</a> <small>${v[1].length.toLocaleString()}</small></li>`).join('')},200)};
+    $('nsl').onclick=e=>{const a=e.target.closest('a[data-k]');if(a){e.preventDefault();surShow(a.dataset.k)}};
+    surShow('berry')},40)}
+/* a chart to print */
+const CPAL=['berry','shaw','wilk','simm'];
+function cpar(i){if(i<0)return[0,1];const k=T.k[i]||[];if(k.length<2)return k.length?(pFem(k[0])?[undefined,k[0]]:[k[0],undefined]):[undefined,undefined];
+  return pFem(k[0])&&!pFem(k[1])?[k[1],k[0]]:[k[0],k[1]]}
+const SUF=/^(sr|jr|i{1,3}|iv|vi{0,3}|ix|x)\.?$/i;
+function cforms(i){const n=T.n[i].replace(/"[^"]*"/g,' ').replace(/\s+/g,' ').trim();
+  const w=n.split(' ').filter(Boolean),c=w.filter(x=>!SUF.test(x)),F=c[0]||w[0]||'',L=c.length>1?c[c.length-1]:'';
+  const o=[n];if(c.length>2)o.push(F+' '+L);if(L)o.push(F[0]+'. '+L,L);
+  return[...new Set(o.filter(Boolean))]}
+/* keep every label inside its wedge: shorten first, then squeeze a little */
+function fitTxt(forms,avail,fs){
+  const wd=t=>t.length*fs*.53;
+  for(const t of forms)if(wd(t)<=avail)return[t,0];
+  for(const t of forms)if(wd(t)<=avail*1.18)return[t,Math.round(avail)];
+  const t=forms[forms.length-1];
+  return wd(t)<=avail*1.45?[t,Math.round(avail)]:[t.slice(0,Math.max(2,Math.floor(avail/(fs*.53))-1))+'…',0]}
+function cfan(){
+  const sel=$('cctr').value,gens=+$('cgen').value,root=sel==='*'?-1:(T.wi[sel]??-1);
+  const A=[];A[1]=root;
+  for(let n=1;n<2**gens;n++){if(A[n]===undefined)continue;const p=cpar(A[n]);A[2*n]=p[0];A[2*n+1]=p[1]}
+  const R0=gens<=3?190:gens===4?150:gens===5?122:gens===6?104:92,OUT=492,w=(OUT-R0)/gens;
+  const col=M.col.berry?M.col:(()=>{const cs=getComputedStyle(document.documentElement);const o={};for(const l of CPAL)o[l]=cs.getPropertyValue('--'+l).trim();return o})();
+  let h='',defs='',nk=0;
+  for(let n=1;n<2**(gens+1);n++){
+    const i=A[n];const g=Math.floor(Math.log2(n));if(g>gens)break;
+    if(i===undefined||i===null)continue;nk++;
+    const slots=2**g,k=n-slots,st=360/slots,a0=-90+k*st,a1=a0+st,r0=g?R0+(g-1)*w:0,r1=g?R0+g*w:R0;
+    const c=g<2?col[CPAL[0]]:col[CPAL[(n>>(g-2))-4]]||col[CPAL[0]],mix=Math.max(16,54-g*6);
+    const fill=`color-mix(in oklab,${c} ${mix}%,#fff)`;
+    if(!g)h+=`<circle cx="500" cy="500" r="${r1}" fill="${fill}" stroke="#fff" stroke-width="1.2"/>`;
+    else h+=`<path d="M${xy(r0,a0)}A${r0} ${r0} 0 ${st>180?1:0} 1 ${xy(r0,a1)}L${xy(r1,a1)}A${r1} ${r1} 0 ${st>180?1:0} 0 ${xy(r1,a0)}Z" fill="${fill}"/>`;
+    const forms=i<0?['Indie & Ada']:cforms(i),yr=i<0?'':(T.b[i]!=null||T.d[i]!=null?tyrs(i).replace('dates not known',''):'');
+    const mid=(a0+a1)/2,rm=(r0+r1)/2;
+    if(!g){const fs0=gens<=4?22:18,[nm0,tl0]=fitTxt(forms,r1*1.7,fs0);
+      h+=`<text x="500" y="${500-(yr?6:0)}" text-anchor="middle" class="t" font-size="${fs0}"${tl0?` textLength="${tl0}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(nm0)}</text>`+(yr?`<text x="500" y="${500+16}" text-anchor="middle" font-size="13">${esc(yr)}</text>`:'')}
+    else if(g<=2){const fs=g===1?17:14.5,bot=Math.sin(mid*Math.PI/180)>0;
+      const arc=(t,r,sz,wt,avail)=>{const[tx,tl]=fitTxt([t],avail,sz);const key='c'+n+Math.round(r)+(wt===700?'n':'y');
+        defs+=`<path id="${key}" d="${bot?`M${xy(r,a1)}A${r} ${r} 0 0 0 ${xy(r,a0)}`:`M${xy(r,a0)}A${r} ${r} 0 0 1 ${xy(r,a1)}`}"/>`;
+        h+=`<text font-size="${sz}" font-weight="${wt}" text-anchor="middle"><textPath href="#${key}" startOffset="50%"${tl?` textLength="${tl}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(tx)}</textPath></text>`};
+      const rn=rm+(bot?-3:5),ry=rm+(bot?13:-12);
+      const[nmF]=fitTxt(forms,2*Math.PI*rn*(st/360)-14,fs);
+      arc(nmF,rn,fs,700,2*Math.PI*rn*(st/360)-14);if(yr)arc(yr,ry,fs-3,400,2*Math.PI*ry*(st/360)-14)}
+    else{const fl=Math.cos(mid*Math.PI/180)<0,[x,y]=xy(rm,mid),fs=g<4?13:g<6?11:8.5,avail=w-9;
+      const[nm2,tl]=fitTxt(forms,avail,fs),[yr2,tl2]=yr?fitTxt([yr],avail,fs-2):['',0];
+      h+=`<g transform="translate(${x} ${y}) rotate(${fl?mid+180:mid})" text-anchor="middle"><text y="${yr?-2:4}" font-size="${fs}" font-weight="600"${tl?` textLength="${tl}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(nm2)}</text>${yr?`<text y="${fs+2}" font-size="${fs-2}"${tl2?` textLength="${tl2}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(yr2)}</text>`:''}</g>`}}
+  $('cfan').innerHTML=`<defs>${defs}</defs>${h}`;
+  const who=root<0?'Indie and Ada':T.n[root];
+  $('ctitle').innerHTML=`Ancestors of ${esc(who)}<small>${gens} generations · from The Berry and Lavigne Families, as the book stood on 29 December 2026</small>`;
+  const tot=2**(gens+1)-1;
+  $('cnote').textContent=`${nk} of the ${tot} places on this chart are filled. ${gens>=6?'Six and seven generations print small; landscape paper and “fit to page” help. ':''}Use your browser’s print dialog to save it as a PDF.`}
+async function chartView(){
+  show('chart');scrollTo(0,0);
+  if(!MO.cset){
+    try{await moreLoad()}catch(e){$('cnote').textContent='The tree didn’t load. Please refresh the page.';return}
+    MO.cset=1;
+    $('cctr').innerHTML='<option value="*">Indie and Ada</option>'+[...PP].sort((a,b)=>short(a)[1].localeCompare(short(b)[1])||a.n.localeCompare(b.n))
+      .filter(p=>T.wi[p.id]!=null).map(p=>`<option value="${p.id}">${esc(short(p)[1]?short(p)[1]+', '+p.n.replace(/ Sr\.$/,'').replace(new RegExp(' '+short(p)[1]+'$'),''):p.n)} (${esc(yrs(p))})</option>`).join('');
+    $('cctr').onchange=cfan;$('cgen').onchange=cfan;$('cprint').onclick=()=>print()}
+  cfan()}
 /* pictures */
 let pk='',pl='',ps='y',pq='';const KN={clipping:'Clippings',photo:'Photographs',record:'Records'};
 function gallery(){
@@ -710,13 +1059,14 @@ $('dm').onchange=$('dd').onchange=()=>{const m=+$('dm').value;daily(dkey(m,Math.
 $('prn').onclick=async()=>{const b=$('prn'),I=[...$('text').querySelectorAll('img')];b.disabled=true;b.textContent='Loading pictures…';I.forEach(i=>i.loading='eager');await Promise.race([Promise.all(I.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,20000))]);b.disabled=false;b.textContent='Print this chapter';print()};
 
 /* home */
+function contBtn(){const pos=store.get('pos');if(pos&&BI[pos]!=null){$('cont').href='#'+pos;$('cont').textContent='Continue: '+C[B[BI[pos]].c].t}else{$('cont').href='#intro';$('cont').textContent='Start reading'}}
 const PICKS=[['ch3','Bobbie writes to Santa, 1939','A curly-headed doll, a bronze lamp, and a boy friend for the ring'],['ch1b','The 1937 dynamiting','Five sticks of dynamite wreck Herman’s Pig Stand'],['ch1d','The fight in the mill store, 1912','Knife against paperweight, over $1.50'],['ch8','The Pearl River school fire, 1965','Pershing Lavigne’s barking dogs and three figures in the dark'],['ch1b','The staff photograph, 1939','Hiram Berry, second from left'],['ch5','“Tom” Simmons and the city wagon, 1932–1934','A barn fire, then a wreck in the alley'],['ch3','Two sisters in the war plants, 1943','Joyce goes to Seattle and Jackie to Mobile'],['ch10','Herman’s death, 1901','Gilbert in life, Guggenheim in death']];
 function home(){
   dayInit();
   $('strip').innerHTML=PICKS.map(([c,l,x])=>{const n=l.replace(/’/g,"'"),e=TL.find(e=>e.c===c&&e.t.replace(/[’]/g,"'")===n);return e&&e.p?`<a href="#${e.b}" style="--c:${cv(ln(c))}"><img src="${img(e.p)}" alt=""><b>${esc(e.t)}</b><span>${esc(x)}</span></a>`:''}).join('');
   CH.forEach(c=>{const b=B.filter(b=>b.c===c[0]),n=b.flatMap(b=>b.p||[]).length,w=b.reduce((a,b)=>a+b.x.split(' ').length,0);$('t'+c[5]).insertAdjacentHTML('beforeend',`<a href="#${c[0]}" style="--c:${cv(c[3])}"><i>${c[1]||'·'}</i><div><b>${esc(c[2])}</b><span>${esc(c[4])} ${Math.round(w/230)} min${n?`, ${n} picture${n>1?'s':''}`:''}</span></div></a>`)});
   $('who').insertAdjacentHTML('beforeend',[...PP].sort((a,b)=>short(a)[1].localeCompare(short(b)[1])||a.n.localeCompare(b.n)).map(p=>`<option value="${p.id}">${esc(short(p)[1]?short(p)[1]+', '+p.n.replace(/ Sr\.$/,'').replace(new RegExp(' '+short(p)[1]+'$'),''):p.n)} (${esc(yrs(p))})</option>`).join(''));
-  const pos=store.get('pos');if(pos&&BI[pos]!=null){$('cont').href='#'+pos;$('cont').textContent='Continue: '+C[B[BI[pos]].c].t}
+  contBtn()
 }
 $('sp').onclick=()=>$('strip').scrollBy({left:-540,behavior:'smooth'});$('sn').onclick=()=>$('strip').scrollBy({left:540,behavior:'smooth'});
 $('strip').onkeydown=e=>{const d={ArrowLeft:-268,ArrowRight:268}[e.key];if(d){e.preventDefault();$('strip').scrollBy({left:d,behavior:'smooth'})}};
