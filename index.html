@@ -34,11 +34,11 @@ header input{width:210px;height:44px;border:1px solid #4a4d59;border-radius:6px;
 header input::placeholder{color:#a4a7b3}
 #bar{height:3px;background:var(--acc,#f0805f);width:0}
 @media(max-width:900px){header{position:static}html{scroll-padding-top:20px}nav{order:3;width:100%;overflow-x:auto}nav a{flex:none}header form{flex:1 1 170px;max-width:240px}header input{width:100%}#bar{position:fixed;top:0;left:0;z-index:30}}
-@media(max-width:560px){header form{max-width:none;flex-basis:100%}}
+@media(max-width:560px){nav a{padding:12px 7px;font-size:14px}header form{max-width:none;flex-basis:100%}}
 </style>
 <header><div class="wrap">
 <a class="brand" href="#tree">The Berry and Lavigne Families</a>
-<nav aria-label="Sections"><a href="#tree">Family tree</a><a href="#chapters">Chapters</a><a href="#timeline">Timeline</a><a href="#pictures">Pictures</a></nav>
+<nav aria-label="Sections"><a href="#tree">Family tree</a><a href="#chapters">Chapters</a><a href="#map">Map</a><a href="#timeline">Timeline</a><a href="#pictures">Pictures</a></nav>
 <form id="sf" role="search"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off"></form>
 </div><div id="bar"></div></header>
 
@@ -65,7 +65,7 @@ header input::placeholder{color:#a4a7b3}
 .kin small{display:block;color:#a4a7b3;font-size:13px}.kin button:hover{border-color:#fff}
 .st{list-style:none;margin:0;padding:0;border-top:1px solid #30323c}
 .st a{display:block;padding:10px 0;border-bottom:1px solid #30323c;text-decoration:none;font-weight:600}.st a:hover{text-decoration:underline}
-#card .more{background:none;border:0;padding:12px 0;text-decoration:underline;min-height:44px;font-size:15px}
+#card a.more{display:inline-flex;align-items:center}#card .more{background:none;border:0;padding:12px 0;text-decoration:underline;min-height:44px;font-size:15px}
 #who{width:100%;height:44px;background:#1a1c24;border:1px solid #3a3d49;border-radius:6px;padding:0 10px;font-size:16px;margin-bottom:18px;color:#fff}
 @media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}#fan{grid-column:1;grid-row:auto;max-width:760px;position:static}}
 </style>
@@ -139,6 +139,53 @@ th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1p
 .tools select,.tools input{height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
 .vh{font-size:clamp(32px,4.4vw,50px);padding-top:36px}.sub1{color:var(--soft);margin:8px 0 0;max-width:60ch}
 </style>
+<main id="map" hidden>
+<style>
+#map{background:var(--night);color:#f2f1ee}
+.mw{display:grid;grid-template-columns:372px minmax(0,1fr);height:calc(100dvh - 64px);min-height:560px}
+.mp{overflow-y:auto;padding:22px 24px 30px max(16px,1.6vw);border-right:1px solid #30323c;scrollbar-color:#4a4d59 transparent}
+.mp h1{font-size:32px}.mp h2{font-size:27px}.mp p{line-height:1.5}.mp .q{color:#b9bcc8;font-size:15px;margin:10px 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid #4a4d59;border-radius:6px;margin:18px 0 14px;overflow:hidden}
+.tabs button{border:0;background:none;min-height:44px;padding:6px;font-weight:600;font-size:15px}.tabs button[aria-pressed=true]{background:#f2f1ee;color:#0b0c10}
+.key{display:flex;flex-wrap:wrap;gap:6px}
+.key button{border:1px solid #3a3d49;background:none;border-radius:20px;min-height:36px;padding:5px 12px;font-size:14px;font-weight:600}.key button:hover{border-color:#fff}
+.key button[aria-pressed=true]{background:#f2f1ee;color:#0b0c10;border-color:#f2f1ee}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.mp select{width:100%;height:44px;background:#1a1c24;border:1px solid #3a3d49;border-radius:6px;padding:0 10px;font-size:16px;color:#fff;margin:14px 0 0}
+#minfo{margin-top:20px;border-top:6px solid var(--pc,#d5d7de);padding-top:14px}
+#minfo .yr{font-size:17px;margin:4px 0 2px}#minfo .rel{color:#b9bcc8;margin:0}
+.way{list-style:none;margin:14px 0;padding:0}.way button,.lst button,.lst a{display:grid;grid-template-columns:52px minmax(0,1fr);width:100%;text-align:left;border:0;border-top:1px solid #30323c;background:none;padding:9px 0;min-height:44px;font-size:15px;line-height:1.35;text-decoration:none;color:inherit}
+.way b,.lst b{font-weight:700}.way small,.lst small{display:block;color:#a4a7b3;font-size:14px}.way button:hover span,.lst button:hover span,.lst a:hover span{text-decoration:underline}
+.way .now{box-shadow:inset 4px 0 0 var(--pc);padding-left:12px}
+.lst{list-style:none;margin:6px 0 14px;padding:0}.lst button.one,.lst a.one{display:block}.lst i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+#minfo h3{font:700 16px/1.3 "Libre Franklin",sans-serif;margin:18px 0 4px}
+.ma{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ma .btn:not(.fill){background:none;color:inherit}
+.mc{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#mstage{position:relative;overflow:hidden}
+#mcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#mcv.g{cursor:grabbing}#mcv.h{cursor:pointer}
+.mz{position:absolute;right:14px;top:14px;display:grid;gap:6px}.mz button{width:44px;height:44px;border:1px solid #4a4d59;background:#15171e;border-radius:6px;font-size:20px;font-weight:600}.mz button:hover{border-color:#fff}
+#mst{position:absolute;left:14px;top:14px;max-width:min(360px,calc(100% - 86px));background:#15171e;border:1px solid #30323c;border-left:6px solid var(--c);border-radius:4px;padding:10px 14px;text-decoration:none;color:#f2f1ee;display:flex;gap:12px;align-items:center}
+#mst img{width:54px;height:54px;object-fit:cover;object-position:top;background:#fff;flex:none}#mst b{display:block;font:700 17px/1.2 "Libre Bodoni",serif}#mst small{color:#b9bcc8;font-size:14px}#mst:hover b{text-decoration:underline}
+#mtip{position:absolute;pointer-events:none;background:#f2f1ee;color:#0b0c10;border-radius:4px;padding:5px 10px;font-size:14px;font-weight:600;line-height:1.3;max-width:250px;z-index:2}#mtip small{display:block;font-weight:400}
+.mt{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 18px;align-items:center;padding:12px 22px 14px;border-top:1px solid #30323c;background:#0b0c10}
+#mplay{min-width:104px;height:48px;border:0;border-radius:6px;background:#f2f1ee;color:#0b0c10;font-weight:700;font-size:16px}#mplay:hover{background:#fff}
+#myr{font:700 46px/1 "Libre Bodoni",serif;min-width:2.35em;font-variant-numeric:lining-nums tabular-nums}
+.tk{position:relative;height:44px}.tk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.tk input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;appearance:none;cursor:pointer}
+.tk input::-webkit-slider-thumb{appearance:none;width:22px;height:30px;border-radius:5px;background:#f2f1ee;border:3px solid #0b0c10;box-shadow:0 0 0 1px #f2f1ee}
+.tk input::-moz-range-thumb{width:18px;height:26px;border-radius:5px;background:#f2f1ee;border:3px solid #0b0c10;box-shadow:0 0 0 1px #f2f1ee}
+@media(max-width:900px){.mw{display:flex;flex-direction:column;height:auto;min-height:0}.mc{order:-1;height:min(74dvh,640px)}.mp{border:0;overflow:visible;padding:20px 16px 40px}.mt{grid-template-columns:auto 1fr;padding:10px 16px 12px}.tk{grid-column:1/-1}#myr{font-size:38px;text-align:right}#mst{padding:8px 10px}#mst img{width:44px;height:44px}#mst b{font-size:15px}}
+</style>
+<div class="mw">
+<div class="mp"><h1>How the families came together</h1>
+<div class="tabs" id="mtabs"><button data-m="time" aria-pressed="true">Through the years</button><button data-m="sea" aria-pressed="false">Across the ocean</button></div>
+<div class="key" id="mkey" role="group" aria-label="Family line"></div>
+<select id="mwho" aria-label="Follow one ancestor"></select>
+<div id="minfo" aria-live="polite"></div></div>
+<div class="mc"><div id="mstage"><canvas id="mcv" role="img" aria-label="Map of where the ancestors lived. The lists beside the map give the same places and dates."></canvas>
+<a id="mst" hidden></a><div id="mtip" hidden></div>
+<div class="mz"><button id="mzi" aria-label="Zoom in">+</button><button id="mzo" aria-label="Zoom out">−</button><button id="mzf" aria-label="Show everyone" title="Show everyone"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div></div>
+<div class="mt" id="mtime"><button id="mplay">Play</button><div id="myr"></div><div class="tk"><svg id="mtk" preserveAspectRatio="none" viewBox="0 0 398 44" aria-hidden="true"></svg><input id="mrg" type="range" min="1628" max="2026" step="1" aria-label="Year"></div></div></div>
+</div></main>
+
 <main id="time" hidden>
 <style>
 .ev{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:6px 26px;padding:20px 0;border-top:1px solid var(--rule);text-decoration:none}
@@ -255,16 +302,17 @@ function card(all){const p=PD[sel],n=num(sel),s=side(sel),c=$('card');if(!p)retu
   c.innerHTML=`<div class="top">${p.f?`<img src="${img(p.f)}" alt="">`:''}<div><h2>${esc(p.n)}</h2><p class="yr">${esc(yrs(p))}</p><p class="rel">${esc(rel(sel))}${p.q?`<br>This link is ${esc(p.q)}, not proven.`:''}</p></div></div>
   <div class="kin">${k.filter(x=>x[0]).map(([q,r])=>`<button data-id="${q.id}"><small>${r}</small>${esc(q.n)}</button>`).join('')}</div>
   ${st.length?`<ul class="st">${show.map(x=>`<li><a href="#${x[0]}">${esc(x[1].replace(/:$/,''))}</a></li>`).join('')}</ul>`:'<p class="rel">The book has no separate story about this person.</p>'}
-  ${st.length>show.length?`<button class="more" id="mo">Show all ${st.length} stories</button><br>`:''}<button class="more" id="me">Find every mention in the book</button>`;
+  ${st.length>show.length?`<button class="more" id="mo">Show all ${st.length} stories</button><br>`:''}${NOMAP.has(p.id)?'':`<a class="more" href="#map-${p.id}">See where ${esc(short(p)[0])} lived on the map</a><br>`}<button class="more" id="me">Find every mention in the book</button>`;
   $('mo')&&($('mo').onclick=()=>card(1));$('me').onclick=()=>{const w=short(p);search(p.id==='k1'?'Kyle':(w[1]?w[0]+' '+w[1]:w[0]),1)};$('who').value=sel}
 function pick(id,push){if(!PD[id])return;sel=id;store.set('who',id);fan();card();if(push)history.replaceState(null,'','#'+id)}
 
 /* views */
-const V={home:$('home'),read:$('read'),time:$('time'),pics:$('pics'),find:$('find')};
-function show(v){for(const k in V)V[k].hidden=k!==v;const h={home:'#tree',time:'#timeline',pics:'#pictures',read:'#chapters'}[v];document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h));if(v!=='read'){$('bar').style.width=0;document.title='The Berry and Lavigne Families'}}
+const V={home:$('home'),read:$('read'),map:$('map'),time:$('time'),pics:$('pics'),find:$('find')};
+function show(v){for(const k in V)V[k].hidden=k!==v;const h={home:'#tree',map:'#map',time:'#timeline',pics:'#pictures',read:'#chapters'}[v];document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h));if(v!=='map'&&M.on){M.on=0;mstop()}if(v!=='read'){$('bar').style.width=0;document.title='The Berry and Lavigne Families'}}
 function route(){
   const h=location.hash.slice(1);let m;
   if(m=h.match(/^(intro|ch\d+[a-d]?)(?:-\d+)?$/)){const c=C[m[1]]?m[1]:m[1]==='ch1'?'ch1a':'';if(c){chapter(c,BI[h]!=null?h:'');return}}
+  if(m=h.match(/^map(?:-([kv]\d+))?$/)){mapView(m[1]);return}
   if(h==='timeline'){show('time');times();scrollTo(0,0);return}
   if(h==='pictures'){show('pics');gallery();scrollTo(0,0);return}
   if(h==='search'){show('find');results();scrollTo(0,0);return}
@@ -304,6 +352,145 @@ function times(){
   const ls=[...new Set(TL.map(e=>ln(e.c)))];$('tf').innerHTML=`<button class="chip" data-l="" aria-pressed="${!tf}">All</button>`+Object.keys(LINES).filter(l=>ls.includes(l)).map(l=>`<button class="chip" data-l="${l}" aria-pressed="${tf===l}" style="--c:${cv(l)}"><i></i>${LINES[l]}</button>`).join('');
   $('ev').innerHTML=TL.filter(e=>!tf||ln(e.c)===tf).map(e=>`<a class="ev" href="#${e.b}" style="--c:${cv(ln(e.c))}"><i>${e.y}</i><div><b>${esc(e.t)}</b><p>${esc(e.x)}</p><small>${esc(cname(e.c))}</small></div>${e.p?`<img src="${img(e.p)}" alt="" loading="lazy">`:''}</a>`).join('')}
 $('tf').onclick=e=>{const b=e.target.closest('[data-l]');if(b){tf=b.dataset.l;times()}};
+
+/* map */
+const M={on:0,mode:'time',ln:'',who:'',pl:'',x:-1,y:1900,play:0,first:1,follow:1,cx:-88,cy:36,s:14,t:null,W:0,H:0,grow:1,hits:[],raf:0,last:0,col:{}};
+const NOMAP=new Set('k59 k62 k63 v39 v42 v43 v58 v59'.split(' '));
+let MD,MB,MPP={},MPL={},MEV=[],mload;
+const my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*180/Math.PI,yr0=s=>s?+String(s).replace('c',''):0;
+const SL=[['Oklahoma',-97.1,35.95],['Texas',-99.6,30.9],['Arkansas',-92.2,35.35],['Louisiana',-92.6,31.35],['Mississippi',-89.75,33.2],['Alabama',-86.75,33.75],['Georgia',-83.3,32.4],['Tennessee',-86.6,35.45],['Kentucky',-85,37.75],['Virginia',-79.1,37.2],['North Carolina',-78.6,35.3],['South Carolina',-80.9,34.2],['Florida',-81.7,28.2],['Missouri',-92.8,38.5],['Kansas',-98.4,38.5],['Illinois',-89.3,40.3],['Indiana',-86.3,40.4],['Ohio',-82.8,40.6],['Iowa',-93.6,42.3],['Pennsylvania',-78.2,41.2],['New York',-75.6,43.1],['Maryland',-76.85,39.35],['West Virginia',-80.8,38.7],['Nebraska',-99.6,41.5],['Colorado',-105.5,39],['New Mexico',-106.1,34.5]];
+const NL=[['ENGLAND',-1.5,52.6],['SCOTLAND',-4.2,57.1],['IRELAND',-7.9,53],['FRANCE',2.4,46.8],['GERMANY',10.4,51.2],['SPAIN',-3.7,40],['PORTUGAL',-8,39.8],['ITALY',12.6,42.9],['AZORES',-27.5,39.6],['UNITED STATES',-97,40.6],['CANADA',-79,49.5],['MEXICO',-102.5,24.3]];
+async function mapLoad(){
+  const [a,b]=await Promise.all(['base','map'].map(n=>fetch(`data/${n}.json`).then(r=>{if(!r.ok)throw Error(n);return r.json()})));
+  MB={};const ring=(P,r,z)=>{for(let i=0;i<r.length;i+=2){const x=r[i]/100,y=-my(r[i+1]/100);i?P.lineTo(x,y):P.moveTo(x,y)}z&&P.closePath()};
+  for(const k of['land','lake','river','state','nation']){const P=MB[k]=new Path2D;a[k].forEach(r=>ring(P,r,k==='land'||k==='lake'))}
+  MB.county={};for(const k in a.county){const P=MB.county[k]=new Path2D;a.county[k].forEach(r=>ring(P,r,1))}
+  MD=b;for(const k in b.place){const p=b.place[k];p.k=k;p.X=p.x;p.Y=-my(p.y);p.sh=p.n.replace(/ \(.*/,'').split(',')[0].replace(' County',' Co.').replace(' Parish',' Par.').replace(/^Co\. |^County /,'Co. ')+(k==='bostonuk'?', England':'');MPL[k]=p}
+  b.people.forEach(p=>{const q={...(PD[p.id]||{}),...p};q.l=line(p.id);q.a=q.w[0][0];const d=yr0(q.d),z=q.w[q.w.length-1];q.z=d||(z[2]==='d'?z[0]:z[1]==='louisiana'?9999:z[0]+3);q.uv=/unver/.test(q.q||'');MPP[p.id]=q});
+  MEV=TL.filter(e=>b.ev[e.b]).map(e=>({...e,k:b.ev[e.b],l:ln(e.c)}));
+  const cs=getComputedStyle(document.documentElement);for(const l in LINES)M.col[l]=cs.getPropertyValue('--'+l).trim();
+  $('mkey').innerHTML=`<button data-l="">All</button>`+Object.keys(LINES).filter(l=>l!=='all').map(l=>`<button data-l="${l}" style="--c:${cv(l)}"><i></i>${LINES[l]}</button>`).join('');
+  $('mwho').innerHTML='<option value="">Follow one ancestor</option>'+Object.values(MPP).sort((a,b)=>mlast(a).localeCompare(mlast(b))||a.n.localeCompare(b.n)).map(p=>`<option value="${p.id}">${esc(mlast(p))}, ${esc(p.n.split(',')[0].replace(/ Sr\.$/,'').replace(new RegExp(' '+mlast(p)+'$'),''))} (${esc(yrs(p))})</option>`).join('');
+  $('mtk').innerHTML=`<path d="M0 22H398" stroke="#4a4d59" stroke-width="2" vector-effect="non-scaling-stroke"/>`+[1650,1700,1750,1800,1850,1900,1950,2000].map(y=>`<path d="M${y-1628} 14V30" stroke="#4a4d59" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('')+MEV.map(e=>`<path d="M${e.y-1628} 17V27" stroke="${M.col[e.l]}" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('');
+}
+const mlast=p=>{const w=p.n.split(',')[0].replace(/^Rev\. /,'').replace(/ Sr\.$/,'').split(' ');return p.n==='José Francisco Manuel'?'Manuel':w[w.length-1]};
+const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const chain=id=>{const o=[];for(let n=num(id);n;n>>=1)o.push(side(id)+n);return o};
+function mvis(p){return M.who?M.ch.has(p.id):!M.ln||p.l===M.ln||(M.ln&&gen(num(p.id))<2&&(M.ln in{berry:1,shaw:1,wilk:1,simm:1}?side(p.id)==='k':side(p.id)==='v')&&Object.values(MPP).some(q=>q.l===M.ln&&chain(q.id).includes(p.id)))}
+/* where someone is in a given year: they stay put until just before the next record finds them elsewhere */
+const bend=(a,b,k,f)=>{const dx=b.X-a.X,dy=b.Y-a.Y,mx=(a.X+b.X)/2+dy*f*(dx<0?-1:1)*-1,my2=(a.Y+b.Y)/2-Math.abs(dx)*f,u=1-k;return[u*u*a.X+2*u*k*mx+k*k*b.X,u*u*a.Y+2*u*k*my2+k*k*b.Y]};
+const ctl=(a,b,f)=>{const dx=b.X-a.X,dy=b.Y-a.Y;return[(a.X+b.X)/2+dy*f*(dx<0?-1:1)*-1,(a.Y+b.Y)/2-Math.abs(dx)*f]};
+function mpos(p,y){const w=p.w;let i=0;while(i<w.length-1&&w[i+1][0]<=y)i++;const a=MPL[w[i][1]],n=w[i+1];if(n&&n[1]!==w[i][1]){const g=Math.min(3,n[0]-w[i][0]),k=(y-(n[0]-g))/g;if(k>0&&k<1)return{i,k:k*k*(3-2*k),a,b:MPL[n[1]]}}return{i,k:0,a}}
+const mliv=(p,y)=>y>=p.a&&y<=p.z;
+function mbox(pts,min){if(!pts.length)return null;let a=1/0,b=1/0,c=-1/0,d=-1/0;pts.forEach(([x,y])=>{a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)});const w=Math.max(c-a,min),h=Math.max(d-b,min*.62),pad=M.W<600?46:90;return{cx:(a+c)/2,cy:(b+d)/2,s:Math.min((M.W-pad*2)/w,(M.H-pad*1.7)/h)}}
+function mfit(now){let t;
+  if(M.mode==='sea'){if(M.x>=0){const c=MD.cross[M.x];t=mbox([...c.f,c.t].map(k=>[MPL[k].X,MPL[k].Y]),30)}else t=mbox([[-91,-my(29)],[15,-my(57)]],20)}
+  else if(M.who&&!M.play){const pts=chain(M.who).slice(0,1).flatMap(i=>MPP[i]?MPP[i].w.map(w=>[MPL[w[1]].X,MPL[w[1]].Y]):[]);t=mbox(pts,6)}
+  else if(M.pl)t={cx:MPL[M.pl].X,cy:MPL[M.pl].Y,s:Math.max(M.s,60)};
+  else{let L=Object.values(MPP).filter(p=>mvis(p)&&mliv(p,M.y)).map(p=>{const q=mpos(p,M.y);return q.b?bend(q.a,q.b,q.k,.12):[q.a.X,q.a.Y]});const us=L.filter(q=>q[0]<-62);if(us.length>2||us.length&&us.length>=L.length/2&&!M.play)L=us;t=mbox(L,9)}
+  if(!t)return;t.s=Math.min(t.s,260);if(now||reduce()){M.cx=t.cx;M.cy=t.cy;M.s=t.s;M.t=null}else M.t=t;mdraw()}
+function msize(){const c=$('mcv'),r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;M.W=r.width;M.H=r.height;c.width=r.width*d;c.height=r.height*d;M.d=d;mdraw()}
+const sx=x=>(x-M.cx)*M.s+M.W/2,sy=y=>(y-M.cy)*M.s+M.H/2;
+function mdraw(){M.raf||(M.raf=requestAnimationFrame(mframe))}
+function mframe(ts){M.raf=0;if(!M.on||!MD||!M.W)return;const dt=Math.min(.05,(ts-M.last)/1000||.016);M.last=ts;let again=0;
+  if(M.play){M.y+=dt*(M.y<1790?13:5.2);if(M.y>=2026){M.y=2026;mstop()}myear();if(M.follow&&M.mode==='time')mfollow();again=1}
+  if(M.t){const k=1-Math.exp(-dt*(M.play?2.2:6));M.cx+=(M.t.cx-M.cx)*k;M.cy+=(M.t.cy-M.cy)*k;M.s*=Math.pow(M.t.s/M.s,k);if(!M.play&&Math.abs(M.t.s/M.s-1)<.004&&Math.hypot(M.t.cx-M.cx,M.t.cy-M.cy)*M.s<.6)M.t=null;again=1}
+  if(M.mode==='sea'&&M.grow<1){M.grow=reduce()?1:Math.min(1,M.grow+dt/2.4);again=1}
+  mpaint();if(again)mdraw()}
+function mfollow(){const L=Object.values(MPP).filter(p=>mvis(p)&&mliv(p,M.y)).map(p=>{const q=mpos(p,M.y);return q.b?bend(q.a,q.b,q.k,.12):[q.a.X,q.a.Y]});if(!L.length)return;const us=L.filter(q=>q[0]<-62);const t=mbox(us.length>2||us.length===L.length?us:L,15);if(t){t.s=Math.min(t.s,80);M.t=t}}
+const LBL='"Libre Franklin",system-ui,sans-serif';
+function mpaint(){
+  const c=$('mcv').getContext('2d'),{W,H,s,d}=M;c.setTransform(d,0,0,d,0,0);c.fillStyle='#0b0c10';c.fillRect(0,0,W,H);
+  c.setTransform(d*s,0,0,d*s,d*(W/2-M.cx*s),d*(H/2-M.cy*s));c.lineJoin=c.lineCap='round';
+  c.fillStyle='#20232e';c.fill(MB.land);const sea=M.mode==='sea',Y=M.y,P=Object.values(MPP).filter(mvis);
+  if(!sea&&s>9){const seen=new Set;P.forEach(p=>p.w.forEach(w=>w[0]<=Y&&seen.add(w[1])));c.fillStyle='#2e3342';seen.forEach(k=>MB.county[k]&&c.fill(MB.county[k]))}
+  c.fillStyle='#0b0c10';c.fill(MB.lake);
+  if(s>11){c.strokeStyle='#28303f';c.lineWidth=1.3/s;c.stroke(MB.river)}
+  c.strokeStyle='#3d4150';if(s>5){c.lineWidth=.9/s;c.stroke(MB.state)}c.lineWidth=1.3/s;c.strokeStyle='#4a4e5e';c.stroke(MB.nation);
+  c.setTransform(d,0,0,d,0,0);const box=[],free=(x,y,w,h)=>{if(x<4||y<4||x+w>W-4||y+h>H-4)return 0;if(box.some(b=>x<b[2]&&x+w>b[0]&&y<b[3]&&y+h>b[1]))return 0;return 1};
+  const st=$('mst');if(!st.hidden)box.push([0,0,st.offsetLeft+st.offsetWidth+6,st.offsetTop+st.offsetHeight+6]);box.push([W-64,0,W,170]);
+  M.hits=[];const label=(t,x,y,r,o={})=>{c.font=`${o.w||600} ${o.z||13}px ${LBL}`;const w=c.measureText(t).width,h=16;for(const [a,b] of[[r+5,-h/2],[-r-5-w,-h/2],[-w/2,-r-h-3],[-w/2,r+3]]){if(free(x+a-2,y+b,w+4,h)){box.push([x+a-3,y+b-1,x+a+w+3,y+b+h+1]);c.lineWidth=4;c.strokeStyle='#0b0c10';c.strokeText(t,x+a,y+b+12.5);c.fillStyle=o.c||'#f2f1ee';c.fillText(t,x+a,y+b+12.5);o.hit&&M.hits.push({r:[x+a-3,y+b-4,x+a+w+3,y+b+h+4],...o.hit});return 1}}return 0};
+  if(sea)msea(c,label,box);else mtime(c,P,label,box);
+  c.textAlign='center';const nm=(L,z,f)=>L.forEach(([t,x,y])=>{const X=sx(x),YY=sy(-my(y));c.font=`400 ${z}px ${LBL}`;const w=c.measureText(t).width;if(free(X-w/2,YY-z/2,w,z)){box.push([X-w/2-4,YY-z/2,X+w/2+4,YY+z/2]);c.fillStyle=f;c.fillText(t,X,YY+z*.35)}});
+  if(s>13)nm(SL,Math.min(17,12+s/18),'#8a8e9c');else nm(NL,12,'#8a8e9c');c.textAlign='left'}
+function mcurve(c,a,b,f,k=1){const [mx,m2]=ctl(a,b,f),x0=sx(a.X),y0=sy(a.Y),x1=sx(mx),y1=sy(m2),x2=sx(b.X),y2=sy(b.Y);c.beginPath();c.moveTo(x0,y0);if(k>=1)c.quadraticCurveTo(x1,y1,x2,y2);else{const u=1-k;c.quadraticCurveTo(u*x0+k*x1,u*y0+k*y1,u*u*x0+2*u*k*x1+k*k*x2,u*u*y0+2*u*k*y1+k*k*y2)}c.stroke()}
+function mtime(c,P,label,box){
+  const Y=M.y,at={},focus=M.who;
+  P.forEach(p=>{if(Y<p.a)return;const me=p.id===focus;c.strokeStyle=M.col[p.l];c.lineWidth=me?3:1.7;c.globalAlpha=me?1:focus?.75:.34;c.setLineDash(p.uv?[4,5]:[]);
+    const q=mpos(p,Y),upto=M.play||!me?q.i:p.w.length-1;for(let i=1;i<=upto;i++){const a=MPL[p.w[i-1][1]],b=MPL[p.w[i][1]];a!==b&&mcurve(c,a,b,.12)}if(q.b&&upto===q.i)mcurve(c,q.a,q.b,.12,q.k)});
+  c.globalAlpha=1;c.setLineDash([]);
+  const vis=new Set;P.forEach(p=>p.w.forEach(w=>(w[0]<=Y||p.id===focus&&!M.play)&&vis.add(w[1])));vis.forEach(k=>{const p=MPL[k],x=sx(p.X),y=sy(p.Y);c.fillStyle='#a4a7b3';c.beginPath();c.arc(x,y,2.2,0,7);c.fill();M.hits.push({x,y,r2:9,pl:k,low:1})});
+  const E=mevent();if(E){const p=MPL[E.k],x=sx(p.X),y=sy(p.Y),k=Math.min(1,(Y-E.y)/3);c.strokeStyle='#fff';c.globalAlpha=1-k;c.lineWidth=2;c.beginPath();c.arc(x,y,10+k*30,0,7);c.stroke();c.globalAlpha=1}
+  P.filter(p=>mliv(p,Y)).forEach(p=>{const q=mpos(p,Y);if(q.b){const [X,Z]=bend(q.a,q.b,q.k,.12);mdot(c,p,sx(X),sy(Z),box)}else(at[q.a.k]??=[]).push(p)});
+  const off={};
+  Object.entries(at).sort((a,b)=>b[1].length-a[1].length).forEach(([k,L])=>{const pl=MPL[k],x=sx(pl.X),y=sy(pl.Y);if(x<0||y<0||x>M.W||y>M.H){off[k]=[L,x,y];return}
+    L.sort((a,b)=>(a.id===focus?-1:0)-(b.id===focus?-1:0)||num(a.id)-num(b.id));L.forEach((p,i)=>{const r=i?6.6*Math.sqrt(i+.35):0,a=i*2.39996;mdot(c,p,x+r*Math.cos(a),y+r*Math.sin(a),box)});
+    const R=L.length>1?6.6*Math.sqrt(L.length)+5:7;box.push([x-R,y-R,x+R,y+R]);at[k].R=R});
+  Object.entries(at).sort((a,b)=>b[1].length-a[1].length).forEach(([k,L])=>{if(off[k])return;const pl=MPL[k];label(k==='louisiana'?'Kyle and Veronica, Indie and Ada':pl.sh,sx(pl.X),sy(pl.Y),L.R,{hit:{pl:k}})});
+  if(focus){MPP[focus].w.forEach(w=>{if(!at[w[1]]&&(!M.play||w[0]<=Y)){const pl=MPL[w[1]];label(pl.sh,sx(pl.X),sy(pl.Y),4,{c:'#b9bcc8',w:400,hit:{pl:w[1]}})}})}
+  Object.entries(off).sort((a,b)=>b[1][0].length-a[1][0].length).slice(0,9).forEach(([k,[L,x,y]])=>{const X=Math.max(12,Math.min(M.W-12,x)),Z=Math.max(12,Math.min(M.H-12,y));if(box.some(b=>X>b[0]-6&&X<b[2]+6&&Z>b[1]-6&&Z<b[3]+6))return;mdot(c,L[0],X,Z,box,1);label(MPL[k].sh+(L.length>1?' ('+L.length+')':''),X,Z,7,{c:'#b9bcc8',w:400,hit:{pl:k}})})}
+function mdot(c,p,x,y,box,edge){const me=p.id===M.who,r=me?8:5.2;c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=p.uv?'#0b0c10':M.col[p.l];c.fill();c.lineWidth=me?2.5:p.uv?2:1.3;c.strokeStyle=me?'#fff':p.uv?M.col[p.l]:'#0b0c10';c.stroke();edge||M.hits.push({x,y,r2:r+4,id:p.id})}
+const sb=i=>.04+(i*7%11)*.026;
+function msea(c,label,box){
+  const L=MD.cross.map((x,i)=>[x,i]).filter(([x])=>!M.ln||x.l===M.ln),pts={};
+  L.forEach(([x,i],j)=>{const on=i===M.x;if(M.x>=0&&!on)c.globalAlpha=.13;else c.globalAlpha=on?1:.62;c.strokeStyle=M.col[x.l];c.lineWidth=on?3:1.5;c.setLineDash(x.q?[5,5]:[]);const b=MPL[x.t],k=Math.max(0,Math.min(1,M.grow*2-(j/L.length)));
+    x.f.forEach(f=>{const a=MPL[f];if(k>0)mcurve(c,a,b,sb(i),k*k*(3-2*k));for(let u=.06;u<1;u+=.05){const [X,Z]=bend(a,b,u,sb(i));M.hits.push({x:sx(X),y:sy(Z),r2:7,sea:i,low:1})}if(M.x<0||on)pts[f]=(pts[f]||0)+1});if(M.x<0||on)pts[x.t]=(pts[x.t]||0)+1});
+  c.globalAlpha=1;c.setLineDash([]);const S=Object.entries(pts).sort((a,b)=>b[1]-a[1]);
+  S.forEach(([k])=>{const p=MPL[k];c.fillStyle='#f2f1ee';c.beginPath();c.arc(sx(p.X),sy(p.Y),2.6,0,7);c.fill()});
+  S.forEach(([k])=>{const p=MPL[k];label(p.sh,sx(p.X),sy(p.Y),4,{z:M.x>=0?14:12.5,w:M.x>=0?600:400})})}
+function mevent(){if(M.mode!=='time')return null;let o=null;for(const e of MEV){if(e.y>M.y+.01)break;if(M.y-e.y<(M.play?4:1)&&(M.who?e.l===MPP[M.who].l:!M.ln||e.l===M.ln))o=e}return o}
+let mkE='';
+function myear(){const y=Math.floor(M.y+.001);if($('myr').textContent!=y)$('myr').textContent=y;$('mrg').value=y;const e=mevent(),k=e?e.b:'';if(k!==mkE){mkE=k;const a=$('mst');a.hidden=!e;if(e){a.href='#'+e.b;a.style.setProperty('--c',cv(e.l));a.innerHTML=`${e.p?`<img src="${img(e.p)}" alt="">`:''}<span><b>${esc(e.t)}</b><small>${esc(MPL[e.k].n)}</small></span>`}}
+  if(!M.who&&!M.pl&&M.mode==='time'){const n=Object.values(MPP).filter(p=>mvis(p)&&mliv(p,M.y)).length,t=$('mn');if(t)t.textContent=n}
+  if(M.who)$('minfo').querySelectorAll('.way button').forEach((b,i,l)=>{const w=MPP[M.who].w;b.classList.toggle('now',w[i][0]<=y&&!(w[i+1]&&w[i+1][0]<=y)&&y<=MPP[M.who].z)})}
+function mstop(){M.play=0;$('mplay').textContent='Play'}
+const CODE={b:'Born',d:'Dies',m:'Marries',c:'In the census',a:'Arrives',l:'Living here'};
+function minfo(){
+  const I=$('minfo');$('mkey').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!M.who&&b.dataset.l===M.ln));$('mtabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M.mode));
+  $('mtime').hidden=M.mode==='sea';$('mwho').hidden=M.mode==='sea';$('mwho').value=M.who;I.style.setProperty('--pc',cv(M.who?MPP[M.who].l:M.x>=0&&M.mode==='sea'?MD.cross[M.x].l:M.ln||'all'));
+  if(M.mode==='sea'){
+    if(M.x>=0){const x=MD.cross[M.x];I.innerHTML=`<h2>${esc(x.n)}</h2><p class="rel">${LINES[x.l]} ${/ and /.test(LINES[x.l])?'lines':'line'}</p><ul class="lst"><li><a class="one" href="#${x.b}"><small>From</small><span>${esc(x.o)}</span></a></li><li><a class="one" href="#${x.b}"><small>Settled</small><span>${esc(x.s)}</span></a></li><li><a class="one" href="#${x.b}"><small>Link to the family</small><span>${esc(x.h)}</span></a></li></ul>${x.q?'<p class="q">The dashed line means the book marks this link as unverified.</p>':''}<div class="ma"><a class="btn" href="#${x.b}">Read about the immigrants</a><button class="btn" data-back>Show all crossings</button></div>`;return}
+    const L=MD.cross.map((x,i)=>[x,i]).filter(([x])=>!M.ln||x.l===M.ln);
+    I.innerHTML=`<p style="margin:0">${L.length} crossings from the book’s lists of immigrants. Choose a line on the map or a name here.</p><p class="q">Dashed lines are links the book marks as unverified.${M.ln?'':' Three more came from “England”, with no town to draw a line from.'}</p><ul class="lst" style="margin-top:14px">${L.map(([x,i])=>`<li><button class="one" data-x="${i}" style="--c:${cv(x.l)}"><span><i></i>${esc(x.n)}</span><small>${esc(x.o)} to ${esc(x.s)}</small></button></li>`).join('')}</ul>`;return}
+  if(M.who){const p=MPP[M.who],n=num(p.id),ch=chain(p.id).slice(1);
+    I.innerHTML=`<h2>${esc(p.n)}</h2><p class="yr">${esc(yrs(p))}</p><p class="rel">${esc(rel(p.id))}${p.q?`<br>This link is ${esc(p.q)}${/prob/.test(p.q)?', not proven':''}.`:''}</p>
+    <ol class="way">${p.w.map((w,i)=>`<li><button data-w="${i}"><b>${w[0]}</b><span>${esc(w[3]||CODE[w[2]])}<small>${esc(MPL[w[1]].n)}</small></span></button></li>`).join('')}</ol>
+    <div class="ma"><button class="btn fill" data-go>Play from ${p.a} to today</button>${PD[p.id]?`<a class="btn" href="#${p.id}">On the family tree</a>`:''}<button class="btn" data-back>Show everyone</button></div>
+    ${ch.length?`<h3>From here down to Indie and Ada</h3><ul class="lst">${ch.filter(i=>MPP[i]).map(i=>`<li><button class="one" data-id="${i}" style="--c:${cv(MPP[i].l)}"><span><i></i>${esc(MPP[i].n)}</span></button></li>`).join('')}</ul>`:''}`;return}
+  if(M.pl){const pl=MPL[M.pl],R=Object.values(MPP).map(p=>[p,p.w.filter(w=>w[1]===M.pl)]).filter(x=>x[1].length).sort((a,b)=>a[1][0][0]-b[1][0][0]),E=MEV.filter(e=>e.k===M.pl);
+    I.innerHTML=`<h2>${esc(pl.n)}</h2><p class="rel">${R.length} ${R.length===1?'ancestor':'ancestors'} recorded here</p><ul class="lst">${R.map(([p,w])=>`<li><button data-id="${p.id}" style="--c:${cv(p.l)}"><b>${w[0][0]}</b><span><i></i>${esc(p.n)}<small>${esc(w[0][3]||CODE[w[0][2]])}</small></span></button></li>`).join('')}</ul>${E.length?`<h3>Stories from here</h3><ul class="lst">${E.map(e=>`<li><a class="one" href="#${e.b}"><span>${esc(e.t)}</span></a></li>`).join('')}</ul>`:''}<div class="ma"><button class="btn" data-find="${esc(pl.n.split(/,| \(/)[0])}">Find ${esc(pl.n.split(/,| \(/)[0])} in the book</button><button class="btn" data-back>Show everyone</button></div>`;return}
+  I.innerHTML=`<p style="margin:0"><strong id="mn" style="font:700 30px/1 'Libre Bodoni',serif"></strong> of Indie and Ada’s ancestors are on the map this year. Press Play to watch the families move, or choose a dot or a town.</p><p class="q">People stay where a record puts them until the next record finds them somewhere else. The real dates of most moves aren’t known. Hollow dots and dashed lines are links the book marks as unverified.</p>`}
+function mset(o){Object.assign(M,o);M.ch=new Set(M.who?chain(M.who):[]);minfo();mkE='-';myear();mdraw()}
+function mpick(id,yr){const p=MPP[id];if(!p)return;mstop();M.follow=1;const z=Math.min(p.z,2026);mset({who:id,pl:'',x:-1,mode:'time',y:yr??(M.y>=p.a&&M.y<=z?M.y:z)});mfit();history.replaceState(null,'','#map-'+id)}
+function mback(){mstop();mset({who:'',pl:'',x:-1});M.follow=1;mfit();history.replaceState(null,'','#map')}
+function mplay(){if(M.play){mstop();mdraw();return}const s=M.who?MPP[M.who].a:Math.min(...Object.values(MPP).filter(mvis).map(p=>p.a));if(M.first||M.y>=2025.5||M.y<s)M.y=s;M.first=0;if(M.pl)mset({pl:''});M.play=1;M.follow=1;M.last=performance.now();$('mplay').textContent='Pause';mdraw()}
+async function mapView(id){
+  show('map');M.on=1;scrollTo(0,0);
+  if(!MD){$('minfo').innerHTML='<p>Drawing the map…</p>';try{await(mload??=mapLoad())}catch{mload=null;$('minfo').innerHTML='<p>The map didn’t load. Please refresh the page to try again.</p>';return}}
+  if(V.map.hidden)return;msize();if(id&&MPP[id])mpick(id);else{if(M.who)M.who='';mset({});mfit(1)}}
+$('mplay').onclick=mplay;
+$('mrg').oninput=e=>{mstop();M.first=0;M.y=+e.target.value;myear();mdraw()};
+$('mkey').onclick=e=>{const b=e.target.closest('button');if(!b)return;const pl=M.play;mset({ln:b.dataset.l,who:'',pl:'',x:-1});M.follow=1;if(!pl)mfit()};
+$('mtabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===M.mode)return;mstop();mset({mode:b.dataset.m,who:'',pl:'',x:-1,grow:0});M.follow=1;mfit();innerWidth<=900&&scrollTo({top:0,behavior:'smooth'})};
+$('mwho').onchange=e=>e.target.value?mpick(e.target.value):mback();
+$('minfo').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.w!=null){mstop();const w=MPP[M.who].w[D.w];M.y=w[0];M.follow=0;M.t={cx:MPL[w[1]].X,cy:MPL[w[1]].Y,s:Math.max(M.s,26)};myear();mdraw();innerWidth<=900&&scrollTo({top:0,behavior:'smooth'})}
+  else if(D.id){mpick(D.id);innerWidth<=900&&scrollTo({top:0,behavior:'smooth'})}else if(D.x!=null){mset({x:+D.x});mfit();innerWidth<=900&&scrollTo({top:0,behavior:'smooth'});$('minfo').parentNode.scrollTop=0}
+  else if('back'in D)mback();else if('go'in D){M.y=MPP[M.who].a;M.first=0;mplay();innerWidth<=900&&scrollTo({top:0,behavior:'smooth'})}else if(D.find)search(`"${D.find}"`)};
+const mc=$('mcv'),mpt=new Map;let mdown=0;
+const mzoom=(k,x=M.W/2,y=M.H/2)=>{M.follow=0;M.t=null;const n=Math.max(M.W<600?3:5,Math.min(700,M.s*k)),X=M.cx+(x-M.W/2)/M.s,Z=M.cy+(y-M.H/2)/M.s;M.s=n;M.cx=X-(x-M.W/2)/n;M.cy=Z-(y-M.H/2)/n;mclamp();mdraw()};
+const mclamp=()=>{M.cx=Math.max(-118,Math.min(28,M.cx));M.cy=Math.max(-my(66),Math.min(-my(12),M.cy))};
+$('mzi').onclick=()=>mzoom(1.6);$('mzo').onclick=()=>mzoom(1/1.6);$('mzf').onclick=()=>{M.follow=1;if(M.pl)mset({pl:''});mfit()};
+mc.addEventListener('wheel',e=>{e.preventDefault();const r=mc.getBoundingClientRect();mzoom(Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+function mhit(e){const r=mc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,pad=e.pointerType==='touch'?8:0;let b=null,bd=1/0;for(const h of M.hits){let d;if(h.r){if(x<h.r[0]||x>h.r[2]||y<h.r[1]||y>h.r[3])continue;d=6}else{d=Math.hypot(h.x-x,h.y-y);if(d>h.r2+pad)continue;if(h.low)d+=20}if(d<bd){bd=d;b=h}}return b&&{...b,mx:x,my:y}}
+const mtip=h=>{const t=$('mtip');if(!h){t.hidden=true;return}t.innerHTML=h.id?`${esc(MPP[h.id].n)}<small>${esc(yrs(MPP[h.id]))}</small>`:h.sea!=null?`${esc(MD.cross[h.sea].n)}<small>${esc(MD.cross[h.sea].o)} to ${esc(MD.cross[h.sea].s)}</small>`:esc(MPL[h.pl].n);t.hidden=false;t.style.left=Math.min(h.mx+14,M.W-t.offsetWidth-6)+'px';t.style.top=(h.my+18+t.offsetHeight>M.H?h.my-t.offsetHeight-12:h.my+18)+'px'};
+mc.onpointerdown=e=>{mc.setPointerCapture(e.pointerId);mpt.set(e.pointerId,[e.clientX,e.clientY]);if(mpt.size===1)mdown=[e.clientX,e.clientY];else mdown=0;mtip()};
+mc.onpointermove=e=>{const a=mpt.get(e.pointerId);if(!a){if(e.pointerType==='mouse'){const h=mhit(e);mc.classList.toggle('h',!!h);mtip(h)}return}
+  if(mpt.size===1){if(mdown&&Math.hypot(e.clientX-mdown[0],e.clientY-mdown[1])<5)return;mdown=0;mc.classList.add('g');M.follow=0;M.t=null;M.cx-=(e.clientX-a[0])/M.s;M.cy-=(e.clientY-a[1])/M.s;mpt.set(e.pointerId,[e.clientX,e.clientY]);mclamp();mdraw()}
+  else{const o=[...mpt].find(x=>x[0]!==e.pointerId)[1],r=mc.getBoundingClientRect(),d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);mpt.set(e.pointerId,[e.clientX,e.clientY]);mzoom(d1/(d0||1),(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top)}};
+mc.onpointerup=e=>{mpt.delete(e.pointerId);mc.classList.remove('g');if(!mdown)return;mdown=0;const h=mhit(e);if(!h){if(M.x>=0){mset({x:-1});mfit()}return}if(h.id)mpick(h.id);else if(h.sea!=null){mset({x:h.sea});mfit();mc.closest('.mw').querySelector('.mp').scrollTop=0}else{mstop();mset({pl:h.pl,who:''});history.replaceState(null,'','#map')}};
+mc.onpointercancel=e=>{mpt.delete(e.pointerId);mdown=0;mc.classList.remove('g')};mc.onpointerleave=()=>mtip();
+new ResizeObserver(()=>{if(M.on&&MD){const w=M.W;msize();if(!w||M.follow&&!M.play)mfit(1)}}).observe($('mstage'));
 
 /* pictures */
 let pk='',pl='',ps='y',pq='';const KN={clipping:'Clippings',photo:'Photographs',record:'Records'};
