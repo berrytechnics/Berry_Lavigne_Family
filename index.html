@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Berry and Lavigne Families</title>
-<meta name="description" content="A family history of the Berry and Lavigne families: six generations on a clickable wheel, 20 chapters, a timeline, and 198 clippings, photographs and records.">
+<meta name="description" content="A family history of the Berry and Lavigne families: six generations on a clickable wheel, 16 chapters, a map from 1628 to today, a timeline, and 198 clippings, photographs and records.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;700&family=Libre+Franklin:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
@@ -86,12 +86,12 @@ header input::placeholder{color:#a4a7b3}
 .strip b{display:block;font:700 20px/1.15 "Libre Bodoni",serif;margin:10px 0 4px}.strip span{color:var(--soft);font-size:15px}
 .sbtn{display:flex;gap:8px;margin-top:6px}.sbtn button{width:44px;height:44px;border:1px solid var(--rule);background:none;border-radius:6px;font-size:20px}
 .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 56px}
-.toc h3{font-size:24px;padding:8px 0 10px}
+#t0,#t3{grid-column:1/-1}#t0 a{border-bottom:1px solid var(--rule)}#t3{display:grid;grid-template-columns:subgrid}#t3 h3{grid-column:1/-1}.toc h3{font-size:24px;padding:8px 0 10px}
 .toc a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;padding:13px 0;border-top:1px solid var(--rule);text-decoration:none}
 .toc i{font:700 26px/1 "Libre Bodoni",serif;border-radius:4px;background:var(--c);color:#0b0c10;height:44px;display:grid;place-items:center}
 .toc b{font-size:17px;line-height:1.25}.toc a:hover b{text-decoration:underline}
 .toc span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
-@media(max-width:760px){.toc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#t3{display:block}.toc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
 #day .wrap{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:18px 56px;align-items:start}
@@ -110,7 +110,7 @@ header input::placeholder{color:#a4a7b3}
 <section class="band" id="day" style="padding-bottom:10px"><div class="wrap"><div><h2 id="dh">On this day</h2><div id="dn"></div><div class="dc"><button id="dprev" aria-label="Earlier day with a story">‹</button><button id="dnow">Today</button><button id="dnext" aria-label="Next day with a story">›</button></div>
 <div class="dp"><label for="dm">Or try a birthday</label><select id="dm" aria-label="Month"></select><select id="dd" aria-label="Day"></select></div></div><div id="dl" aria-live="polite"></div></div></section>
 <section class="band"><div class="wrap"><h2>Start with a story</h2><div class="strip" id="strip" tabindex="0" aria-label="Stories"></div><div class="sbtn"><button id="sp" aria-label="Previous stories">‹</button><button id="sn" aria-label="More stories">›</button></div></div></section>
-<section class="band" id="chapters" style="background:var(--tint)"><div class="wrap"><h2>The chapters</h2><div class="take"><a class="btn" href="The-Berry-and-Lavigne-Families.pdf" target="_blank" rel="noopener">Print or save the whole book</a><span>A PDF of 296 letter-size pages, about 20 MB. To print one chapter, open it and choose “Print this chapter.”</span></div><div class="toc"><div id="t1"><h3>Kyle’s family</h3></div><div id="t2"><h3>Veronica’s family</h3></div></div></div></section>
+<section class="band" id="chapters" style="background:var(--tint)"><div class="wrap"><h2>The chapters</h2><div class="take"><a class="btn" href="The-Berry-and-Lavigne-Families.pdf" target="_blank" rel="noopener">Print or save the whole book</a><span>A PDF of 296 letter-size pages, about 20 MB. To print one chapter, open it and choose “Print this chapter.”</span></div><div class="toc"><div id="t0"></div><div id="t1"><h3>Kyle’s family</h3></div><div id="t2"><h3>Veronica’s family</h3></div><div id="t3"><h3>Closing chapters</h3></div></div></div></section>
 </main>
 
 <main id="read" hidden>
@@ -241,14 +241,14 @@ dialog{border:0;padding:0;background:#0b0c10;color:#f2f1ee;width:100vw;height:10
 .lb button,.lb a{min-width:44px;min-height:44px;border:1px solid #4a4d59;background:none;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:600;font-size:15px;display:inline-grid;place-items:center}.lb button:hover,.lb a:hover{border-color:#fff}
 .lb div{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<footer><div class="wrap">A web edition of <em>The Berry and Lavigne Families</em> by James Kyle Berry, © 2026, as the book stood on 28 December 2026.</div></footer>
+<footer><div class="wrap">A web edition of <em>The Berry and Lavigne Families</em> by James Kyle Berry, © 2026, as the book stood on 29 December 2026.</div></footer>
 <dialog id="lb" aria-label="Picture"><div id="stage"><img id="big" alt=""></div><div class="lb"><p id="lc"></p><div><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="zf">Fit</button><button id="lp" aria-label="Previous picture">‹</button><button id="ln" aria-label="Next picture">›</button><a id="ls" href="#tree">Read the story</a><button id="lx">Close</button></div></div></dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const LINES={berry:'Berry',shaw:'Shaw',wilk:'Wilkinson',simm:'Simmons and Easley',lav:'Lavigne',gil:'Gilbert',mil:'Miller',fra:'Francis',moul:'Moultis',all:'Both families'};
-const CH=[['intro','','Introduction','all','How the book works, and how far to trust each part of the tree.',1],
+const CH=[['intro','','Introduction','all','How the book works, and how far to trust each part of the tree.',0],
 ['ch1a','1','The Berry line: Danny','berry','Robert Daniel “Danny” Berry, his sister Susan and his sons.',1],
 ['ch1b','1','The Berry line: Hiram in Seminole','berry','Boyhood in Arkansas, then Herman’s Pig Stand in the oil town of Seminole.',1],
 ['ch1c','1','The Berry line: Hiram in Duncan and Lawton','berry','Herman’s Drive-In, its rise and its end, and Hiram’s death in 1971.',1],
@@ -266,8 +266,8 @@ const CH=[['intro','','Introduction','all','How the book works, and how far to t
 ['ch12','12','The Francis line','fra','Azorean Francises, and the Moultis and Innerarity families.',2],
 ['ch13','13','Veronica’s early ancestors','all','Her immigrants, colonial families and gateways to medieval Europe.',2],
 ['ch14','14','Family legends on Veronica’s side','all','From the Cherokee Vanns to Charlemagne, and how far to believe each.',2],
-['ch15','15','The Mayflower','all','The passengers the trees connect to both families.',2],
-['ch16','16','The search for a patriot','all','Looking for a proven Revolutionary War ancestor.',2]];
+['ch15','15','The Mayflower','all','The passengers the trees connect to both families.',3],
+['ch16','16','The search for a patriot','all','Looking for a proven Revolutionary War ancestor.',3]];
 const C=Object.fromEntries(CH.map((c,i)=>[c[0],{k:c[0],n:c[1],t:c[2],l:c[3],d:c[4],p:c[5],i}]));
 const cv=l=>`var(--${l})`,ln=c=>C[c].l,cname=c=>(C[c].n?'Chapter '+C[c].n+', ':'')+C[c].t;
 const store={get(k){try{return JSON.parse(localStorage.getItem('bl.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('bl.'+k,JSON.stringify(v))}catch{}}};
